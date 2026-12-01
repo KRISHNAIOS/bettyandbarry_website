@@ -1008,6 +1008,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <h2 style="margin-top:12px">Let Betty &amp; Barry take something off your mind.</h2>
         <p class="lede">We are opening a private beta in France and the Benelux. Leave your details to hear when it starts.</p>
         <form id="waitlist" class="wl" novalidate>
+          <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <div class="wl-row">
             <div class="fld"><label for="wl-name">Your name</label><input id="wl-name" type="text" autocomplete="name" placeholder="Sophie Martin"></div>
             <div class="fld"><label for="wl-email">Email</label><input id="wl-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
@@ -1026,7 +1027,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <p class="wl-err" id="wl-err" hidden></p>
           <button class="btn btn-gold" type="submit">Join the waitlist</button>
         </form>
-        <p class="thanks" id="thanks" hidden>Thank you for your interest. Online sign-up opens very soon, so please check back shortly.</p>
+        <p class="thanks" id="thanks" hidden>Thank you, you are on the list. We will email you as soon as the private beta opens.</p>
       </div>
     </div>
   </section>
@@ -1187,10 +1188,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;if(story===0&&si===0)go(0)}}).observe(sv)}else pick(0);
   }
   document.getElementById('waitlist').addEventListener('submit',function(e){
-    e.preventDefault();var em=document.getElementById('wl-email').value.trim(),err=document.getElementById('wl-err');
+    e.preventDefault();var f=this,$v=function(id){return document.getElementById(id).value.trim()},em=$v('wl-email'),err=document.getElementById('wl-err'),btn=f.querySelector('button[type=submit]');
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Add your email address so we can tell you when the beta opens.';err.hidden=false;document.getElementById('wl-email').focus();return}
     if(!document.getElementById('wl-consent').checked){err.textContent='Tick the box to say we may email you about the beta.';err.hidden=false;return}
-    err.hidden=true;document.getElementById('thanks').hidden=false;
+    var pick=function(n){var x=f.querySelector('input[name='+n+']:checked');return x?x.value:''};
+    var data={name:$v('wl-name'),email:em,country:$v('wl-country'),language:$v('wl-lang'),who:pick('who'),phone:pick('phone'),persona:pick('persona'),
+      first:[].map.call(f.querySelectorAll('input[name=first]:checked'),function(x){return x.value}),consent:true,company:f.querySelector('input[name=company]').value};
+    err.hidden=true;btn.disabled=true;btn.textContent='Sending…';
+    fetch('/api/waitlist',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().catch(function(){return {ok:false}})})
+      .then(function(r){if(!r.ok)throw r;f.hidden=true;document.getElementById('thanks').hidden=false})
+      .catch(function(){err.textContent='Sorry, that did not go through. Please try again in a moment.';err.hidden=false;btn.disabled=false;btn.textContent='Join the waitlist'});
   });
 })();
 </script>
