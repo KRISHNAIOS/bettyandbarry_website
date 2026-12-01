@@ -1,0 +1,1209 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Betty &amp; Barry · Your personal assistants</title>
+<meta name="description" content="Betty &amp; Barry are proactive personal assistants for work and family life: they organise your day, keep your schedule in shape, remind you before things slip and make the calls you dread.">
+<link rel="icon" href="img/icon.jpg"><link rel="apple-touch-icon" href="img/icon.jpg">
+<meta property="og:title" content="Betty &amp; Barry · Your personal assistants"><meta property="og:description" content="They know what's next, and take care of it."><meta property="og:image" content="https://bettyandbarry.com/img/icon.jpg"><meta property="og:url" content="https://bettyandbarry.com/">
+<meta name="theme-color" content="#650E23"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<style>
+/* Layout: a velvet "lobby" hero, then ivory pages like a concierge's card stock, stitched borders marking the things you can touch */
+:root{
+  --velvet:#650E23; --velvet-deep:#4A0618; --velvet-hi:#8A1C36;
+  --ivory:#F5F2E6; --champagne:#D5C19B; --gold:#C6904F; --cap:#12261A; --ink:#100101;
+  --bg:#F5F2E6; --surface:#FBF9F2; --fg:#1d0a0e; --muted:#6b4a50; --rule:#e3d8c0;
+  --accent:#650E23; --accent-fg:#F5F2E6; --stitch:#C6904F; --ok:#1d6b3c;
+  --display:"Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body:"DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1b0509; --surface:#2a0a11; --fg:#F5F2E6; --muted:#cbb79a; --rule:#4a1a24;
+  --accent:#D5C19B; --accent-fg:#2a0a11; --stitch:#C6904F; --ok:#6fd39a; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#1b0509; --surface:#2a0a11; --fg:#F5F2E6; --muted:#cbb79a; --rule:#4a1a24;
+  --accent:#D5C19B; --accent-fg:#2a0a11; --stitch:#C6904F; --ok:#6fd39a; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(2rem, 4.2vw, 3rem)}
+h3{font-size:1.35rem}
+p{margin:0}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+section{padding-block:clamp(56px, 9vw, 112px)}
+.lede{max-width:60ch;color:var(--muted);font-size:1.1rem}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* Hero: velvet in both themes */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + 28px);padding-bottom:clamp(56px, 8vw, 96px);
+  color:var(--ivory);position:relative;overflow:hidden;
+  background:radial-gradient(120% 90% at 20% 10%, #8A1C36 0%, #650E23 45%, #4A0618 100%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;
+  background-image:repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 2px, transparent 2px 5px)}
+.hero::after{content:"";position:absolute;inset:14px;border:1.5px dashed rgba(213,193,155,.45);border-radius:28px;pointer-events:none}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:1.25rem;font-weight:600;padding-left:12px}
+.brand img{width:40px;height:40px;border-radius:10px}
+.nav a.pill{font-size:.9rem;text-decoration:none;padding:8px 16px;border:1px solid rgba(213,193,155,.6);border-radius:999px;color:var(--ivory);margin-right:12px}
+.nav a.pill:hover{background:rgba(245,242,230,.1)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center;margin-top:clamp(36px,6vw,72px);position:relative;z-index:1;padding-inline:12px}
+.hero h1{font-size:clamp(2.3rem, 5vw, 4.1rem);font-weight:600;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--champagne);font-weight:500}
+.hero .sub{margin-top:22px;font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:46ch;color:#ecdcc4}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{font:600 1rem/1 var(--body);padding:15px 24px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.btn-gold{background:var(--gold);color:#2a0a11}
+.btn-gold:hover{background:#d6a165}
+.btn-ghost{background:transparent;color:var(--ivory);border:1px solid rgba(213,193,155,.6)}
+.btn-ghost:hover{background:rgba(245,242,230,.08)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:34px;font-size:.88rem;color:var(--champagne)}
+.facts span::before{content:"✦ ";color:var(--gold)}
+.iphone{position:relative;width:100%;max-width:100%;border-radius:15.5%/7.2%;padding:3.4%;
+  background:linear-gradient(145deg,#3a3438 0%,#141114 40%,#2b2629 75%,#0d0b0c 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 0 0 2px #050405,0 40px 70px -30px rgba(20,0,5,.6),0 14px 24px -12px rgba(20,0,5,.35)}
+.iphone::before,.iphone::after{content:"";position:absolute;width:1.2%;border-radius:2px;background:#26211f}
+.iphone::before{left:-1%;top:20%;height:7%;box-shadow:0 260% 0 #26211f}
+.iphone::after{right:-1%;top:27%;height:11%}
+.iphone .screen{position:relative;width:100%;aspect-ratio:416/900;border-radius:12.5%/5.8%;overflow:hidden;background:#F5F2E6;container-type:inline-size}
+.iphone .screen::before{content:"";position:absolute;z-index:5;top:1.3%;left:50%;transform:translateX(-50%);width:30%;height:3.6%;border-radius:999px;background:#050405}
+.iphone .screen>img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.iphone .screen::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 32%)}
+
+/* Animated demo */
+.demo{justify-self:center;width:min(310px,78vw);display:grid;gap:18px}
+.demo .scene{position:absolute;inset:0;opacity:0;transition:opacity .6s ease, transform .6s ease;transform:translateX(6%)}
+.demo .scene.on{opacity:1;transform:none}
+.demo .scene.off{opacity:0;transform:translateX(-6%)}
+.demo .scene img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ov{position:absolute;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;font-size:3.7cqw;line-height:1.3;color:#100101}
+.bubble{max-width:78%;padding:2.6cqw 3.6cqw;border-radius:4.5cqw;box-shadow:0 1.5cqw 4cqw rgba(74,6,24,.12);opacity:0;transform:translateY(3cqw);transition:all .4s ease}
+.bubble.show{opacity:1;transform:none}
+.bubble.me{right:4%;background:#650E23;color:#F5F2E6;border-bottom-right-radius:1.2cqw}
+.bubble.her{left:4%;background:#fff;border-bottom-left-radius:1.2cqw}
+.caret::after{content:"";display:inline-block;width:.5cqw;height:1em;background:currentColor;vertical-align:-.15em;margin-left:.4cqw;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.micring{left:81.7%;top:88.2%;width:14.5%;aspect-ratio:1;border-radius:50%;border:.8cqw solid rgba(198,144,79,.9);opacity:0}
+.micring.show{animation:ring 1.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.cta{left:5%;right:5%;top:89.5%;height:5.8%;border-radius:3cqw;background:#650E23;color:#F5F2E6;display:grid;place-items:center;font-weight:600;font-size:4.2cqw;box-shadow:0 1.5cqw 4cqw rgba(74,6,24,.3);opacity:0;transform:translateY(4cqw);transition:all .4s ease}
+.cta.show{opacity:1;transform:none}
+.cta.press{transform:scale(.96);background:#8A1C36}
+.tap{width:13cqw;height:13cqw;margin:-6.5cqw 0 0 -6.5cqw;border-radius:50%;background:rgba(198,144,79,.45);opacity:0;pointer-events:none}
+.tap.go{animation:tap .7s ease-out}
+@keyframes tap{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.tick{left:9.5%;top:47.6%;width:4.6%;aspect-ratio:1;border-radius:50%;background:#650E23;display:grid;place-items:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tick.show{transform:scale(1)}
+.tick svg{width:62%;height:62%}
+.live{left:5%;right:5%;top:56%;bottom:4%;display:flex;flex-direction:column;gap:2.4cqw}
+.live .hd{display:flex;align-items:center;gap:2cqw;font-size:3.2cqw;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#650E23}
+.live .dot{width:2cqw;height:2cqw;border-radius:50%;background:#c4302b;animation:blink 1.2s steps(1) infinite}
+.wave{display:flex;gap:.8cqw;align-items:center;height:5cqw;margin-left:auto}
+.wave i{display:block;width:.9cqw;height:30%;background:#C6904F;border-radius:1cqw;animation:wave .9s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.45s}.wave i:nth-child(5){animation-delay:.6s}
+@keyframes wave{50%{height:100%}}
+.timer{font-variant-numeric:tabular-nums;color:#6b4a50;font-weight:500;letter-spacing:0}
+.line{font-size:3.4cqw;padding:2cqw 3cqw;border-radius:3cqw;opacity:0;transform:translateY(2cqw);transition:all .35s ease;max-width:88%}
+.line.show{opacity:1;transform:none}
+.line b{display:block;font-size:2.7cqw;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.4cqw}
+.line.betty{align-self:flex-end;background:#650E23;color:#F5F2E6}
+.line.betty b{color:#D5C19B}
+.line.biz{background:#fff;border:1px solid #e3d8c0}
+.line.biz b{color:#8A1C36}
+.notif{left:3%;right:3%;top:2%;z-index:7;display:flex;gap:2.8cqw;align-items:center;padding:3cqw;border-radius:5cqw;background:rgba(250,248,242,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 2cqw 6cqw rgba(0,0,0,.18);transform:translateY(-130%);transition:transform .55s cubic-bezier(.2,1.2,.4,1)}
+.notif.show{transform:none}
+.demo .scene .notif img{width:10cqw;height:10cqw;border-radius:2.4cqw;flex:none}
+.notif div{min-width:0;font-size:3.3cqw}
+.notif b{display:flex;justify-content:space-between;font-size:3cqw;color:#6b4a50;font-weight:600;letter-spacing:.02em}
+.notif b span{font-weight:400}
+.demo-bar{display:grid;gap:12px}
+.demo-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.demo-steps button{all:unset;cursor:pointer;display:grid;gap:7px;font-size:.78rem;color:#d8c4a8;text-align:left}
+.demo-steps button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.demo-steps .bar{height:3px;border-radius:3px;background:rgba(213,193,155,.3);overflow:hidden}
+.demo-steps .bar i{display:block;height:100%;width:0;background:var(--gold)}
+.demo-steps button.done .bar i{width:100%}
+.demo-steps button.cur{color:var(--ivory)}
+.demo-cap{display:flex;align-items:center;gap:12px;min-height:44px}
+.demo-cap p{font-family:var(--display);font-style:italic;font-size:1.05rem;color:#f1e2c8;flex:1;min-width:0}
+.demo-btn{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;border:1px solid rgba(213,193,155,.6);display:grid;place-items:center;color:var(--ivory);flex:none}
+.demo-btn svg{width:14px;height:14px}
+.demo-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:44px}
+.gallery figure{margin:0;display:grid;gap:14px}
+.gallery figcaption b{font-family:var(--display);font-size:1.15rem;display:block}
+.gallery figcaption{color:var(--muted);font-size:.93rem}
+
+/* Problem */
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.who{display:grid;gap:14px;margin-top:8px}
+.who div{padding:18px 20px;border-left:3px solid var(--gold);background:var(--surface);border-radius:0 14px 14px 0}
+.who b{font-family:var(--display);font-size:1.15rem;font-weight:600;display:block}
+.who p{color:var(--muted);font-size:.97rem}
+
+/* Flow */
+.flow-band{background:var(--surface);border-block:1px solid var(--rule)}
+.steps{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:22px;margin-top:44px}
+.step .iphone{max-width:230px}
+.step .n{font-family:var(--display);font-style:italic;color:var(--gold);font-size:1.1rem;margin-top:16px}
+.step>h3{margin-top:2px}
+.step>p{color:var(--muted);font-size:.95rem;margin-top:6px}
+
+/* Use cases */
+.uc-hero{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.uc-big{border-radius:26px;padding:clamp(24px,3.5vw,36px);background:var(--surface);border:1.5px dashed var(--stitch);display:grid;gap:16px;align-content:start}
+.uc-big h3{font-size:clamp(1.5rem,2.6vw,1.9rem)}
+.uc-row{margin:0;display:grid;grid-template-columns:110px 1fr;gap:6px 16px;padding-top:14px;border-top:1px solid var(--rule)}
+.uc-row dt{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding-top:3px}
+.uc-row dd{margin:0;color:var(--muted);min-width:0}
+.uc-row dd.you{color:var(--fg);font-family:var(--display);font-style:italic;font-size:1.08rem}
+.uc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.uc{padding:22px 22px 24px;border-radius:20px;border:1px solid var(--rule);background:var(--bg);display:grid;gap:8px;align-content:start}
+.uc .k{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.uc h3{font-size:1.2rem}
+.uc p{color:var(--muted);font-size:.95rem}
+.uc q{display:block;margin-top:6px;font-family:var(--display);font-style:italic;color:var(--fg);quotes:"\201C" "\201D"}
+
+
+/* Story */
+.story-sec{background:var(--surface);border-bottom:1px solid var(--rule)}
+.story-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.story-tabs button{all:unset;cursor:pointer;padding:9px 16px;border-radius:999px;border:1px solid var(--rule);font-size:.92rem;font-weight:500;color:var(--fg);background:var(--bg)}
+.story-tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.story-tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.story-stage{margin-top:18px;border-radius:28px;overflow:hidden;background:#F7F2E4;box-shadow:0 30px 60px -34px rgba(74,6,24,.45);border:1px solid var(--rule)}
+.story{display:block;width:100%;height:auto}
+.story .vis{opacity:0;transition:opacity .5s ease}
+.story[data-s="a1"] .a1,.story[data-s="a2"] .a2,.story[data-s="a3"] .a3,.story[data-s="a4"] .a4,.story[data-s="a5"] .a5,.story[data-s="a6"] .a6,.story[data-s="b1"] .b1,.story[data-s="b2"] .b2,.story[data-s="b3"] .b3,.story[data-s="b4"] .b4,.story[data-s="b5"] .b5,.story[data-s="c1"] .c1,.story[data-s="c2"] .c2,.story[data-s="c3"] .c3,.story[data-s="c4"] .c4,.story[data-s="c5"] .c5,.story[data-s="d1"] .d1,.story[data-s="d2"] .d2,.story[data-s="d3"] .d3,.story[data-s="d4"] .d4,.story[data-s="d5"] .d5{opacity:1}
+.story .pop{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.85);transition:opacity .45s ease,transform .45s cubic-bezier(.3,1.4,.5,1)}
+.story[data-s="a1"] .pop.a1,.story[data-s="a2"] .pop.a2,.story[data-s="a3"] .pop.a3,.story[data-s="a4"] .pop.a4,.story[data-s="a5"] .pop.a5,.story[data-s="a6"] .pop.a6,.story[data-s="b1"] .pop.b1,.story[data-s="b2"] .pop.b2,.story[data-s="b3"] .pop.b3,.story[data-s="b4"] .pop.b4,.story[data-s="b5"] .pop.b5,.story[data-s="c1"] .pop.c1,.story[data-s="c2"] .pop.c2,.story[data-s="c3"] .pop.c3,.story[data-s="c4"] .pop.c4,.story[data-s="c5"] .pop.c5,.story[data-s="d1"] .pop.d1,.story[data-s="d2"] .pop.d2,.story[data-s="d3"] .pop.d3,.story[data-s="d4"] .pop.d4,.story[data-s="d5"] .pop.d5{transform:none}
+.story .pop.late{transition-delay:1.6s}
+.story .rowin{transform-box:fill-box;transform:translateX(-14px);transition:opacity .4s ease,transform .4s ease}
+.story[data-s="a1"] .rowin.a1,.story[data-s="a2"] .rowin.a2,.story[data-s="a3"] .rowin.a3,.story[data-s="a4"] .rowin.a4,.story[data-s="a5"] .rowin.a5,.story[data-s="a6"] .rowin.a6,.story[data-s="b1"] .rowin.b1,.story[data-s="b2"] .rowin.b2,.story[data-s="b3"] .rowin.b3,.story[data-s="b4"] .rowin.b4,.story[data-s="b5"] .rowin.b5,.story[data-s="c1"] .rowin.c1,.story[data-s="c2"] .rowin.c2,.story[data-s="c3"] .rowin.c3,.story[data-s="c4"] .rowin.c4,.story[data-s="c5"] .rowin.c5,.story[data-s="d1"] .rowin.d1,.story[data-s="d2"] .rowin.d2,.story[data-s="d3"] .rowin.d3,.story[data-s="d4"] .rowin.d4,.story[data-s="d5"] .rowin.d5{transform:none}
+.story .bill{transform:translate(520px,-420px) rotate(30deg);transition:opacity .4s,transform .8s cubic-bezier(.2,1.1,.4,1)}
+.story[data-s="a2"] .bill{transform:none}
+.story .spike{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.25);transition:transform .9s ease .9s}
+.story[data-s="a2"] .spike{transform:none}
+.story .panel{transform:translateX(760px);transition:opacity .3s,transform .8s cubic-bezier(.2,1,.3,1)}
+.story[data-s="a4"] .panel,.story[data-s="b3"] .panel,.story[data-s="c3"] .panel{transform:none}
+.story .notif5{transform:translateY(-260px);transition:opacity .3s,transform .7s cubic-bezier(.2,1.2,.4,1) .3s}
+.story[data-s="a1"] .notif5.a1,.story[data-s="a2"] .notif5.a2,.story[data-s="a3"] .notif5.a3,.story[data-s="a4"] .notif5.a4,.story[data-s="a5"] .notif5.a5,.story[data-s="a6"] .notif5.a6,.story[data-s="b1"] .notif5.b1,.story[data-s="b2"] .notif5.b2,.story[data-s="b3"] .notif5.b3,.story[data-s="b4"] .notif5.b4,.story[data-s="b5"] .notif5.b5,.story[data-s="c1"] .notif5.c1,.story[data-s="c2"] .notif5.c2,.story[data-s="c3"] .notif5.c3,.story[data-s="c4"] .notif5.c4,.story[data-s="c5"] .notif5.c5,.story[data-s="d1"] .notif5.d1,.story[data-s="d2"] .notif5.d2,.story[data-s="d3"] .notif5.d3,.story[data-s="d4"] .notif5.d4,.story[data-s="d5"] .notif5.d5{transform:none}
+.story .hand-m{transform-box:view-box;transform-origin:1400px 190px;animation:spin 12s linear infinite}
+.story .hand-h{transform-box:view-box;transform-origin:1400px 190px;animation:spin 140s linear infinite}
+.story[data-s="a1"] .hand-m,.story[data-s="a2"] .hand-m,.story[data-s="b1"] .hand-m,.story[data-s="c1"] .hand-m{animation-duration:1.6s}
+.story[data-s="a1"] .hand-h,.story[data-s="a2"] .hand-h,.story[data-s="b1"] .hand-h,.story[data-s="c1"] .hand-h{animation-duration:19s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.story .note{animation:rise 2.4s ease-in infinite}
+.story .note.n2{animation-delay:.8s}.story .note.n3{animation-delay:1.6s}
+@keyframes rise{0%{transform:translateY(20px);opacity:0}25%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+.story .steam{animation:steam 2.6s ease-in-out infinite}
+.story .steam.lag{animation-delay:1.3s}
+@keyframes steam{0%{transform:translateY(8px);opacity:0}40%{opacity:.9}100%{transform:translateY(-18px);opacity:0}}
+.story .scribble{animation:jitter .35s steps(2) infinite}
+@keyframes jitter{50%{transform:translate(3px,-3px)}}
+.story .sparkle path{transform-box:fill-box;transform-origin:center;animation:twinkle 1.4s ease-in-out infinite}
+.story .sparkle path:nth-child(2){animation-delay:.7s}
+@keyframes twinkle{50%{transform:scale(.5) rotate(20deg)}}
+.story .cloud{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(90px)}}
+#st-say{transition:opacity .5s}
+.story-bar{display:grid;gap:12px;margin-top:20px}
+.story-steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.story-steps button{all:unset;cursor:pointer;display:grid;gap:8px;font-size:.82rem;color:var(--muted);min-width:0}
+.story-steps button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.story-steps .bar{height:3px;border-radius:3px;background:var(--rule);overflow:hidden}
+.story-steps .bar i{display:block;height:100%;width:0;background:var(--gold)}
+.story-steps button.cur{color:var(--fg);font-weight:600}
+.story-cap{display:flex;align-items:center;gap:14px;min-height:48px}
+.story-cap p{font-family:var(--display);font-style:italic;font-size:clamp(1.1rem,2vw,1.4rem);flex:1;min-width:0}
+.story-btn{color:var(--fg);border-color:var(--rule)}
+.sound-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--accent);color:var(--accent-fg);font-size:.92rem;font-weight:600;flex:none}
+.sound-btn svg{width:18px;height:18px}
+.sound-btn[aria-pressed="true"]{background:transparent;color:var(--fg);border:1px solid var(--rule)}
+.sound-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (max-width:600px){.story-cap{flex-wrap:wrap}.story-cap p{flex-basis:100%}}
+@media (max-width:600px){.story-stage{border-radius:18px}.story-steps{font-size:.75rem}}
+@media (prefers-reduced-motion: reduce){.story *{animation:none!important}}
+
+/* Roles */
+.roles-grid{display:grid;grid-template-columns:.7fr 2fr;gap:clamp(24px,4vw,56px);margin-top:40px;align-items:start}
+.roles-grid>div{min-width:0}
+.col-label{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.ask-col{display:grid;gap:10px}
+.ask-col .col-label{margin-bottom:4px}
+.say{justify-self:start;max-width:100%;padding:10px 16px;border-radius:18px 18px 4px 18px;background:var(--accent);color:var(--accent-fg);font-size:.95rem}
+.ncards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ncard{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px;border-radius:20px;background:var(--surface);border:1px solid var(--rule);box-shadow:0 10px 24px -18px rgba(74,6,24,.35)}
+.ncard img{width:40px;height:40px;border-radius:10px}
+.ncard>div{min-width:0}
+.nhd{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.nhd b{color:var(--gold);font-weight:600}
+.ncard p{font-size:.95rem}
+.nacts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.nact{font-size:.82rem;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--rule);color:var(--fg)}
+.nact:first-child{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+@media (max-width:900px){.roles-grid{grid-template-columns:1fr}.ask-col{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.ask-col .col-label{grid-column:1/-1}.say{justify-self:stretch}}
+@media (max-width:600px){.ncards{grid-template-columns:1fr}.ask-col{grid-template-columns:1fr}.say{justify-self:start}}
+
+/* Concept screens */
+.cs{position:absolute;inset:0;background:#F5F2E6;color:#1d0a0e;font-family:var(--body);font-size:3.6cqw;line-height:1.35;padding:13cqw 5cqw 5cqw;display:flex;flex-direction:column;gap:3.2cqw;overflow:hidden;text-align:left}
+.cs p{margin:0}
+.sb{position:absolute;top:0;left:0;right:0;height:11cqw;display:flex;justify-content:space-between;align-items:center;padding:0 8cqw;font-weight:600;font-size:3.6cqw;color:#1d0a0e;z-index:2}
+.sb.dk{color:#F5F2E6}
+.sbi{display:flex;gap:.8cqw;align-items:flex-end}.sbi i{width:.9cqw;background:currentColor;border-radius:.3cqw}.sbi i:nth-child(1){height:1.4cqw}.sbi i:nth-child(2){height:2cqw}.sbi i:nth-child(3){height:2.6cqw}.sbi b{width:5.4cqw;height:2.6cqw;border:.4cqw solid currentColor;border-radius:.9cqw;margin-left:1cqw;position:relative}.sbi b::after{content:"";position:absolute;inset:.4cqw 1.2cqw .4cqw .4cqw;background:currentColor;border-radius:.3cqw}
+.av{width:11cqw;height:11cqw;border-radius:50%;background:#650E23;border:.6cqw solid #C6904F;display:grid;place-items:center;flex:none}
+.av-ic{width:68%;height:68%}
+.av.big{width:22cqw;height:22cqw;border-width:.8cqw}
+.cs-today{padding-top:0}
+.cs-today .hdr{margin:0 -5cqw;padding:15cqw 5cqw 6cqw;background:radial-gradient(120% 120% at 20% 0%,#8A1C36,#650E23 55%,#4A0618);border-radius:0 0 7cqw 7cqw;display:flex;gap:3cqw;align-items:center;color:#F5F2E6}
+.hi{font-family:var(--display);font-size:5.8cqw;font-weight:600;line-height:1.15}
+.hsub{font-size:3.2cqw;color:#D5C19B;margin-top:.8cqw}
+.sec{font-family:var(--display);font-size:4.8cqw;font-weight:600;margin-top:1cqw}
+.card{background:#fff;border-radius:4.5cqw;padding:3.6cqw 4cqw;box-shadow:0 1.6cqw 4cqw -2cqw rgba(74,6,24,.18);border:1px solid #EFE6D0}
+.tl{display:grid;gap:3cqw}
+.ev{display:grid;grid-template-columns:12cqw 1fr;gap:2.5cqw;position:relative}
+.ev b{color:#C6904F;font-weight:700;font-variant-numeric:tabular-nums}
+.ev p{font-weight:600}.ev small,.cs small{display:block;color:#6b4a50;font-size:3cqw}
+.tip{background:#FBF4E4;border-color:#EBD9B3;border-left:1.2cqw solid #C6904F}
+.tag{font-size:2.7cqw;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C6904F;margin-bottom:1cqw!important}
+.askbar{margin-top:auto;display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #EFE6D0;border-radius:999px;padding:1.6cqw 1.6cqw 1.6cqw 5cqw;color:#9b8a80}
+.mic{width:10cqw;height:10cqw;border-radius:50%;background:#650E23;position:relative}
+.mic::before{content:"";position:absolute;left:50%;top:26%;width:2.8cqw;height:4.4cqw;margin-left:-1.4cqw;border-radius:1.4cqw;background:#F5F2E6}
+.mic::after{content:"";position:absolute;left:50%;top:60%;width:.6cqw;height:1.6cqw;margin-left:-.3cqw;background:#F5F2E6}
+.ttl{font-family:var(--display);font-size:7cqw;font-weight:600;line-height:1.1}
+.tsub{color:#6b4a50;font-size:3.3cqw;margin-top:-2cqw!important}
+.c{text-align:center}
+.sg p:not(.tag){font-size:3.5cqw}
+.acts{display:flex;gap:2cqw;margin-top:2.6cqw}
+.acts span{font-size:3cqw;font-weight:600;padding:1.6cqw 3.2cqw;border-radius:999px;border:1px solid #E3D6B8;color:#1d0a0e}
+.acts .yes,.yes{background:#650E23;color:#F5F2E6;border-color:#650E23}
+b.yes{font-size:3cqw;padding:.8cqw 2.4cqw;border-radius:999px;margin-left:1cqw}
+.cs-call{background:#F5F2E6;padding-top:0}
+.callhd{margin:0 -5cqw;padding:16cqw 5cqw 6cqw;background:radial-gradient(120% 100% at 50% 0%,#8A1C36,#650E23 55%,#4A0618);border-radius:0 0 8cqw 8cqw;display:grid;justify-items:center;gap:1.4cqw;color:#F5F2E6;text-align:center}
+.ring{border-radius:50%;padding:2cqw;box-shadow:0 0 0 0 rgba(198,144,79,.5);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,144,79,.55)}100%{box-shadow:0 0 0 6cqw rgba(198,144,79,0)}}
+.ct{font-family:var(--display);font-size:6cqw;font-weight:600;margin-top:2cqw!important}
+.cs2{font-size:3.2cqw;color:#D5C19B}
+.wv{display:flex;gap:1.2cqw;align-items:center;height:8cqw;margin-top:2cqw}
+.wv i{width:1.3cqw;height:30%;border-radius:1cqw;background:#C6904F;animation:wave .9s ease-in-out infinite}
+.wv i:nth-child(2n){animation-delay:.2s}.wv i:nth-child(3n){animation-delay:.4s}.wv i:nth-child(5n){animation-delay:.6s}
+.tr{display:flex;flex-direction:column;gap:2.4cqw}
+.ln{font-size:3.3cqw;padding:2.4cqw 3.4cqw;border-radius:4cqw;max-width:86%}
+.ln b{display:block;font-size:2.5cqw;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4cqw}
+.ln.biz{background:#fff;border:1px solid #EFE6D0;border-bottom-left-radius:1cqw}.ln.biz b{color:#8A1C36}
+.ln.me{align-self:flex-end;background:#650E23;color:#F5F2E6;border-bottom-right-radius:1cqw}.ln.me b{color:#D5C19B}
+.cs-done{padding-top:18cqw}
+.okc{align-self:center;width:20cqw;height:20cqw;border-radius:50%;background:#C6904F;display:grid;place-items:center;box-shadow:0 0 0 3cqw rgba(198,144,79,.2)}
+.okc svg{width:55%;height:55%}
+.kv{display:grid;gap:2.6cqw}.kv p{font-weight:600}
+.row2{display:flex;gap:3cqw;align-items:center;padding:3cqw 4cqw}.row2 p{font-size:3.4cqw;min-width:0}
+.ico{width:8cqw;height:8cqw;border-radius:2.4cqw;flex:none;background:#F3E6CC;position:relative}
+.ico.cal::before{content:"";position:absolute;inset:2cqw 1.8cqw 1.6cqw;border:.6cqw solid #650E23;border-radius:.8cqw;border-top-width:1.4cqw}
+.ico.pl::before{content:"\25B6";position:absolute;inset:0;display:grid;place-items:center;color:#650E23;font-size:3.4cqw}
+.ico.mv::before{content:"→";position:absolute;inset:0;display:grid;place-items:center;color:#650E23;font-weight:700;font-size:4.4cqw}
+.ico.q::before{content:"?";position:absolute;inset:0;display:grid;place-items:center;color:#650E23;font-weight:700;font-size:4.4cqw}
+.wk{padding:3cqw}
+.days{display:grid;grid-template-columns:repeat(5,1fr);font-size:2.8cqw;color:#6b4a50;text-align:center;margin-bottom:2cqw}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4cqw;height:62cqw}
+.grid5>div{position:relative;background:#FAF7EF;border-radius:2cqw}
+.b{position:absolute;left:8%;right:8%;border-radius:1.6cqw}
+.b.g{background:#B9D2C1}.b.y{background:#E7D3A8}.b.p{background:#E8B4BE}.b.r{background:#C9A0DC}
+.b.ghost{border:.5cqw dashed #B3261E;background:transparent}
+.b.moved{background:#E8B4BE;box-shadow:0 0 0 .6cqw #C6904F}
+.b.ok{box-shadow:0 0 0 .6cqw #650E23}
+.lst{display:grid;gap:0;padding:1cqw 4cqw}
+.it{display:grid;grid-template-columns:3cqw 1fr auto;gap:3cqw;align-items:center;padding:3cqw 0;border-bottom:1px solid #F1E9D6}
+.it:last-child{border-bottom:0}
+.it p{font-weight:600;font-size:3.5cqw}
+.it b{font-size:2.9cqw;padding:1.2cqw 2.6cqw;border-radius:999px;background:#650E23;color:#F5F2E6;white-space:nowrap}
+.it b.dn{background:transparent;color:#1d6b3c;border:1px solid #cfe5d6}
+.dot{width:3cqw;height:3cqw;border-radius:50%}.dot.r{background:#B3261E}.dot.y{background:#C6904F}.dot.g{background:#3FBF7A}.dot.p{background:#C98AA0}
+.tap2{position:absolute;left:17%;top:58.5%;width:13cqw;height:13cqw;margin:-6.5cqw 0 0 -6.5cqw;border-radius:50%;background:rgba(198,144,79,.5);opacity:0;pointer-events:none}
+.demo .scene.on .tap2{animation:tap .7s ease-out 2.6s}
+.demo .scene .in{opacity:0}
+.demo .scene.on .in{animation:upin .55s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--d) * 1s + .25s)}
+@keyframes upin{from{opacity:0;transform:translateY(3cqw)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.demo .scene .in{opacity:1}.demo .scene.on .in{animation:none}.ring,.wv i{animation:none}}
+
+/* Personas */
+.personas{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.persona{border:1.5px dashed var(--stitch);border-radius:24px;padding:28px;display:grid;gap:14px;background:var(--surface)}
+.persona .tag{display:flex;align-items:center;gap:14px}
+.badge{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--velvet);border:2px solid var(--gold);flex:none}
+.badge svg{width:34px;height:34px}
+.persona h3{font-size:1.9rem}
+.persona p{color:var(--muted)}
+.play{justify-self:start;background:var(--accent);color:var(--accent-fg)}
+.play[aria-pressed="true"]{outline:2px solid var(--gold);outline-offset:2px}
+.play svg{width:18px;height:18px}
+.note{font-size:.85rem;color:var(--muted);margin-top:18px}
+
+/* Features */
+.features{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:22px;overflow:hidden;margin-top:40px}
+.feat{background:var(--bg);padding:26px 24px;display:grid;gap:8px;align-content:start}
+.feat h3{font-size:1.2rem}
+.feat p{color:var(--muted);font-size:.95rem}
+.feat .k{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+
+/* Privacy */
+.privacy{background:var(--velvet-deep);color:var(--ivory)}
+.privacy .lede{color:#e3cfb3}
+.priv-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.card-demo{border:1.5px dashed var(--champagne);border-radius:22px;padding:24px;background:rgba(245,242,230,.04)}
+.card-demo .label{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.card-demo dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:16px 0 0}
+.card-demo dt{color:var(--champagne);font-size:.9rem}
+.card-demo dd{margin:0;font-weight:500;min-width:0}
+.card-demo .disclose{margin-top:18px;padding-top:14px;border-top:1px solid rgba(213,193,155,.3);font-family:var(--display);font-style:italic;color:#f1e2c8}
+.priv-list{display:grid;gap:18px;margin-top:28px}
+.priv-list > div{display:grid;grid-template-columns:28px 1fr;gap:12px}
+.priv-list svg{width:22px;height:22px;color:var(--gold);margin-top:3px}
+.priv-list b{display:block}
+.priv-list p{color:#dcc8ac;font-size:.95rem}
+
+/* Market */
+.market{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:40px}
+.mk{padding:24px;border-top:2px solid var(--accent)}
+.mk .big{font-family:var(--display);font-size:1.6rem;font-weight:600;line-height:1.2;margin-top:8px}
+.mk p{color:var(--muted);font-size:.95rem;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--surface)}
+.roadmap{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.rm{padding:20px 20px 0 0;position:relative}
+.rm::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.rm.now::before{background:var(--gold)}
+.rm .when{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.rm b{display:block;font-family:var(--display);font-size:1.2rem;margin-top:4px}
+.rm p{color:var(--muted);font-size:.93rem;margin-top:4px}
+
+/* Team */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:40px;max-width:820px}
+.person{display:flex;gap:18px;align-items:center;padding:22px;border-radius:22px;background:var(--surface);border:1px solid var(--rule)}
+.mono{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--display);font-size:1.5rem;color:var(--ivory);background:var(--velvet);border:2px solid var(--gold)}
+.person b{font-family:var(--display);font-size:1.25rem;display:block}
+.person p{color:var(--muted);font-size:.93rem}
+
+/* Waitlist */
+.join{background:radial-gradient(120% 120% at 80% 0%, #8A1C36 0%, #650E23 50%, #4A0618 100%);color:var(--ivory);border-radius:32px;padding:clamp(32px,6vw,64px);position:relative;overflow:hidden}
+.join::after{content:"";position:absolute;inset:12px;border:1.5px dashed rgba(213,193,155,.45);border-radius:24px;pointer-events:none}
+.join h2{max-width:20ch}
+.join p.lede{color:#ecdcc4;margin-top:14px}
+.wl{display:grid;gap:18px;margin-top:28px;position:relative;z-index:1;max-width:760px}
+.wl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fld{display:grid;gap:8px;min-width:0;border:0;margin:0;padding:0}
+.fld>label,.fld legend{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--champagne);padding:0;margin-bottom:8px}
+.fld>label{margin-bottom:0}
+.wl input[type=text],.wl input[type=email],.wl select{width:100%;min-width:0;font:500 1rem var(--body);padding:14px 18px;border-radius:14px;border:1px solid rgba(213,193,155,.55);background:rgba(245,242,230,.08);color:var(--ivory)}
+.wl select option{color:#100101}
+.wl input::placeholder{color:#cdb89b}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chipopt{position:relative;cursor:pointer}
+.chipopt input{position:absolute;opacity:0;width:1px;height:1px}
+.chipopt span{display:inline-block;padding:9px 15px;border-radius:999px;border:1px solid rgba(213,193,155,.55);font-size:.92rem;color:var(--ivory);transition:background .15s,color .15s}
+.chipopt:hover span{background:rgba(245,242,230,.08)}
+.chipopt input:checked+span{background:var(--gold);border-color:var(--gold);color:#2a0a11;font-weight:600}
+.chipopt input:focus-visible+span{outline:2px solid var(--champagne);outline-offset:2px}
+.consent{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-size:.92rem;color:#ecdcc4;cursor:pointer}
+.consent input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--gold)}
+.wl-err{color:#ffd0c4;font-size:.92rem}
+.wl .btn{justify-self:start}
+@media (max-width:600px){.wl-row{grid-template-columns:1fr}}
+.thanks{margin-top:18px;font-family:var(--display);font-style:italic;font-size:1.15rem;color:#f1e2c8;position:relative;z-index:1}
+footer{padding-block:40px 56px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media (max-width: 900px){
+  .hero-grid,.problem-grid,.priv-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .market{grid-template-columns:1fr}
+  .uc-hero{grid-template-columns:1fr}
+  .uc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 600px){
+  body{font-size:16px}
+  .personas,.team,.features,.roadmap,.uc-grid{grid-template-columns:1fr}
+  .uc-row{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:14px}
+  .gallery{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px}
+  .gallery figure{scroll-snap-align:start}
+  .rm{padding-bottom:18px}
+  .nav a.pill{display:none}
+  .hero-grid{padding-inline:6px}
+}
+@media (prefers-reduced-motion: no-preference){
+  .demo .iphone{animation:float 7s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-8px)}}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="cap" viewBox="0 0 48 48"><ellipse cx="24" cy="30" rx="18" ry="5" fill="#1d3a28"/><path d="M8 29c0-9 7-15 16-15s16 6 16 15" fill="#12261A"/><rect x="8" y="26" width="32" height="4" rx="2" fill="#C6904F"/></symbol>
+    <symbol id="bow" viewBox="0 0 48 48"><path d="M24 24 6 13v22z" fill="#C6904F"/><path d="M24 24 42 13v22z" fill="#C6904F"/><rect x="19" y="18" width="10" height="12" rx="3" fill="#D5C19B"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></symbol>
+    <symbol id="sound-on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="sound-off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand"><img src="img/icon.jpg" alt="Betty &amp; Barry app icon">Betty &amp; Barry</div>
+      <a class="pill" href="#join">Join the waitlist</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Your personal assistant, on your smartphone</p>
+        <h1>Betty &amp; Barry know what's next. <em>And take care of it.</em></h1>
+        <p class="sub">Betty &amp; Barry are your personal assistants for work and family life. Pick the one you like: both organise your days, keep your schedule in shape, remind you before things slip and give you smart tips. When something needs a phone call, they make that too. Ask whenever you like. Most of the time, they already know what to do.</p>
+        <div class="ctas">
+          <a class="btn btn-gold" href="#join">Join the waitlist</a>
+          <a class="btn btn-ghost" href="#story">Watch the stories</a>
+        </div>
+        <div class="facts"><span>English, French, Dutch, Spanish</span><span>Built for France and the Benelux</span><span>Privacy first, EU data</span></div>
+      </div>
+      <div class="demo" id="demo" aria-label="Animated concept: Betty &amp; Barry plan the day, suggest what to do, make a call and report back">
+        <div class="iphone"><div class="screen"><div class="scene" data-i="0"><div class="cs cs-today"><div class="sb dk"><span>9:41</span><span class="sbi"><i></i><i></i><i></i><b></b></span></div>
+<div class="hdr in" style="--d:0"><div class="av"><svg class="av-ic"><use href="#cap"/></svg></div><div><p class="hi">Good morning, Sophie</p><p class="hsub">Tuesday 24 Nov · 12° · rain from 8:30</p></div></div>
+<p class="sec in" style="--d:0.3">Today</p>
+<div class="card tl in" style="--d:0.45">
+<div class="ev"><b>8:30</b><div><p>School drop-off</p><small>Leo · Rue des Lilas</small></div></div>
+<div class="ev"><b>13:00</b><div><p>Lunch with Marie</p><small>Café Lou · booked</small></div></div>
+<div class="ev"><b>17:00</b><div><p>Leo's dentist</p><small>Centrum Practice · leave 16:30</small></div></div>
+</div>
+<div class="card tip in" style="--d:0.9"><p class="tag">Smart tip</p><p>Rain from 8:30. Leave 10 minutes early, the umbrella is in the hall.</p></div>
+<div class="card done2 in" style="--d:1.05"><p class="tag">Done for you</p><p>Booked Leo's dentist · Renewed the swim pass</p></div>
+<div class="askbar in" style="--d:1.2"><span>Ask Betty &amp; Barry…</span><i class="mic"></i></div>
+</div></div><div class="scene" data-i="1"><div class="cs"><div class="sb"><span>9:41</span><span class="sbi"><i></i><i></i><i></i><b></b></span></div>
+<p class="ttl in" style="--d:0">For you</p><p class="tsub in" style="--d:0.1">3 things Betty &amp; Barry noticed</p>
+<div class="card sg in" style="--d:0.3"><p class="tag">Reminder</p><p>Your passport expires in March. Renewal slots fill up fast.</p><div class="acts"><span class="yes">Book it</span><span>Later</span></div></div>
+<div class="card sg in" style="--d:0.6"><p class="tag">Scheduler</p><p>Swimming moved to Thursday and clashes with your client call.</p><div class="acts"><span class="yes">Move call to Fri</span><span>Not now</span></div></div>
+<div class="card sg in" style="--d:0.9"><p class="tag">Caller</p><p>This energy bill is twice the usual. Shall we call the supplier?</p><div class="acts"><span class="yes tapme">Call them</span><span>Not now</span></div></div>
+<i class="tap2"></i>
+</div></div><div class="scene" data-i="2"><div class="cs cs-call"><div class="sb dk"><span>9:41</span><span class="sbi"><i></i><i></i><i></i><b></b></span></div>
+<div class="callhd in" style="--d:0"><div class="ring"><div class="av big"><svg class="av-ic"><use href="#cap"/></svg></div></div><p class="ct">Betty is on the call</p><p class="cs2">Energy supplier · support line</p>
+<div class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="tr">
+<p class="ln biz in" style="--d:0.6"><b>Supplier</b>Thanks for waiting. How can I help?</p>
+<p class="ln me in" style="--d:1.4"><b>Betty</b>I'm an AI assistant calling for Sophie. Her November bill looks twice the usual.</p>
+<p class="ln biz in" style="--d:2.4"><b>Supplier</b>I see. It used an estimated reading.</p>
+<p class="ln me in" style="--d:3.2"><b>Betty</b>Could you correct it if she sends a meter photo?</p>
+</div></div></div><div class="scene" data-i="3"><div class="cs cs-done"><div class="sb"><span>9:41</span><span class="sbi"><i></i><i></i><i></i><b></b></span></div>
+<div class="okc in" style="--d:0"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2a0a11" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<p class="ttl c in" style="--d:0.2">Sorted</p><p class="tsub c in" style="--d:0.3">Energy bill · 3 min call</p>
+<div class="card kv in" style="--d:0.5"><div><small>Outcome</small><p>Bill will be corrected</p></div><div><small>Next step</small><p>Send a meter photo</p></div><div><small>Reference</small><p>EN-48213</p></div></div>
+<div class="card row2 in" style="--d:0.8"><span class="ico cal"></span><p>Reminder set: meter photo, tonight 19:00</p></div>
+<div class="card row2 in" style="--d:1"><span class="ico pl"></span><p>Hear the call again</p></div>
+</div></div></div></div>
+        <div class="demo-bar">
+          <div class="demo-steps" id="d-steps"><button type="button" data-go="0"><span class="bar"><i></i></span>Plan</button><button type="button" data-go="1"><span class="bar"><i></i></span>Suggest</button><button type="button" data-go="2"><span class="bar"><i></i></span>Call</button><button type="button" data-go="3"><span class="bar"><i></i></span>Done</button></div>
+          <div class="demo-cap"><p id="d-cap">Betty &amp; Barry know your day before you do.</p>
+            <button class="demo-btn" id="d-play" type="button" aria-label="Pause demo"><svg><use href="#pause"/></svg></button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap problem-grid">
+      <div>
+        <p class="eyebrow">The problem</p>
+        <h2 style="margin-top:12px">Running a life is a second job.</h2>
+        <p class="lede" style="margin-top:20px">School runs, appointments, renewals, bills, the call you keep meaning to make. It all lives in your head, and something always slips. Most apps can store a list, but they wait for you to remember to open them. Betty &amp; Barry don't wait.</p>
+      </div>
+      <div class="who">
+        <p class="eyebrow">Who it's for</p>
+        <div><b>Busy parents</b><p>Doctor, dentist, haircuts and after-school plans for the whole family, without the hold music.</p></div>
+        <div><b>Very busy professionals</b><p>Calendar, email triage and personal errands handled between meetings.</p></div>
+        <div><b>Small business owners</b><p>Suppliers, quotes and missed calls taken care of while you run the shop.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="roles-sec" id="assistant">
+    <div class="wrap">
+      <p class="eyebrow">More than a caller</p>
+      <h2 style="margin-top:12px">Ask when you want. Most days, Betty &amp; Barry already know.</h2>
+      <p class="lede" style="margin-top:16px">Betty &amp; Barry keep track of your calendar, your routines and what is coming up, then step in at the right moment. Anything that involves other people waits for your OK.</p>
+      <div class="roles-grid">
+        <div class="ask-col">
+          <p class="col-label">When you ask</p>
+          <p class="say">"What's on tomorrow?"</p>
+          <p class="say">"Book a haircut on Saturday morning."</p>
+          <p class="say">"Find a babysitter for tonight."</p>
+          <p class="say">"Remind me to call the bank on Friday."</p>
+        </div>
+        <div>
+          <p class="col-label">Before you ask</p>
+          <div class="ncards"><div class="ncard"><img src="img/icon.jpg" alt=""><div><p class="nhd"><b>Organiser</b><span>7:00</span></p><p>Good morning, boss. Today: school drop-off at 8:30, Leo's dentist at 17:00, and the parcel pickup before 18:00.</p></div></div><div class="ncard"><img src="img/icon.jpg" alt=""><div><p class="nhd"><b>Helper</b><span>8:05</span></p><p>Rain from 8:30. Leave ten minutes early, and the umbrella is in the hall.</p></div></div><div class="ncard"><img src="img/icon.jpg" alt=""><div><p class="nhd"><b>Scheduler</b><span>Sunday</span></p><p>Swimming moved to Thursday, which clashes with your client call. Shall I move the call to Friday at 10:00?</p><div class=nacts><span class="nact">Move it</span><span class="nact">Not now</span></div></div></div><div class="ncard"><img src="img/icon.jpg" alt=""><div><p class="nhd"><b>Reminder</b><span>3 months ahead</span></p><p>Your passport expires in March, and renewal slots fill up fast. Shall I book an appointment?</p><div class=nacts><span class="nact">Book it</span><span class="nact">Later</span></div></div></div><div class="ncard"><img src="img/icon.jpg" alt=""><div><p class="nhd"><b>Caller</b><span>Monday</span></p><p>This energy bill is twice the usual. Want me to call the supplier and ask why?</p><div class=nacts><span class="nact">Call them</span><span class="nact">Not now</span></div></div></div><div class="ncard"><img src="img/icon.jpg" alt=""><div><p class="nhd"><b>Helper</b><span>Thursday</span></p><p>Marie's birthday is on Sunday. I'll remind you on Saturday morning to pick up a gift.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-sec" id="story">
+    <div class="wrap">
+      <p class="eyebrow">The stories</p>
+      <h2 style="margin-top:12px">Everyday moments, before and after Betty &amp; Barry.</h2>
+      <div class="story-tabs" id="st-tabs" role="tablist" aria-label="Choose a story"></div>
+      <div class="story-stage">
+        <svg class="story" id="story-svg" data-s="a1" viewBox="0 0 1600 900" role="img" aria-label="Animated stories: Betty &amp; Barry handle support calls, finds a last-minute babysitter, organises the week and runs the day's plan for Sophie, a busy parent.">
+<defs>
+<linearGradient id="g-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F2E4"/><stop offset="1" stop-color="#EFE6D0"/></linearGradient>
+<linearGradient id="g-panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#650E23"/><stop offset="1" stop-color="#3a0412"/></linearGradient>
+<linearGradient id="g-end" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A1C36"/><stop offset=".55" stop-color="#650E23"/><stop offset="1" stop-color="#4A0618"/></linearGradient>
+<clipPath id="c-win"><rect x="130" y="130" width="300" height="280" rx="14"/></clipPath>
+</defs>
+<rect width="1600" height="900" fill="url(#g-wall)"/>
+<rect x="0" y="600" width="1600" height="8" fill="#E3D6B8"/>
+<g>
+<rect x="118" y="118" width="324" height="304" rx="22" fill="#FFFFFF" stroke="#E3D6B8" stroke-width="4"/>
+<g clip-path="url(#c-win)">
+<rect x="130" y="130" width="300" height="280" fill="#D7E7EC"/>
+<circle cx="360" cy="200" r="34" fill="#F6E3A8"/>
+<path d="M130 360 Q 200 320 270 350 T 430 340 V 410 H130Z" fill="#B9D2C1"/>
+<g class="cloud"><ellipse cx="210" cy="215" rx="46" ry="18" fill="#fff"/><ellipse cx="240" cy="202" rx="30" ry="18" fill="#fff"/></g>
+<g class="vis b1 b2 b3 b4 d4"><rect x="130" y="130" width="300" height="280" fill="#2B3350"/><circle cx="350" cy="200" r="30" fill="#F1E6C4"/><circle cx="364" cy="190" r="28" fill="#2B3350"/><g fill="#F1E6C4"><circle cx="190" cy="180" r="3"/><circle cx="240" cy="230" r="2.5"/><circle cx="300" cy="160" r="2.5"/><circle cx="210" cy="300" r="2"/></g><path d="M130 360 Q 200 320 270 350 T 430 340 V 410 H130Z" fill="#26334A"/></g>
+</g>
+<rect x="276" y="130" width="8" height="280" fill="#FFFFFF"/>
+<rect x="130" y="266" width="300" height="8" fill="#FFFFFF"/>
+<rect x="104" y="420" width="352" height="16" rx="8" fill="#E3D6B8"/>
+</g>
+<g class="vis a1 a2 a3 a5 b1 b4 c1 d3 d4">
+<circle cx="1400" cy="190" r="74" fill="#fff" stroke="#650E23" stroke-width="10"/>
+<g fill="#650E23"><rect x="1397" y="128" width="6" height="14" rx="3"/><rect x="1397" y="238" width="6" height="14" rx="3"/><rect x="1338" y="187" width="14" height="6" rx="3"/><rect x="1448" y="187" width="14" height="6" rx="3"/></g>
+<rect class="hand-h" x="1396" y="150" width="8" height="44" rx="4" fill="#100101"/>
+<rect class="hand-m" x="1398" y="134" width="4" height="60" rx="2" fill="#C6904F"/>
+<circle cx="1400" cy="190" r="7" fill="#100101"/>
+</g>
+
+<!-- Week planner on the wall (story c) -->
+<g class="vis c1 c4">
+<rect x="860" y="70" width="440" height="330" rx="18" fill="#fff" stroke="#E3D6B8" stroke-width="3"/>
+<text x="884" y="112" font-family="DM Sans, sans-serif" font-size="24" font-weight="700" fill="#100101">This week</text>
+<g font-family="DM Sans, sans-serif" font-size="17" fill="#6b4a50"><text x="890" y="146">Mon</text><text x="972" y="146">Tue</text><text x="1054" y="146">Wed</text><text x="1136" y="146">Thu</text><text x="1218" y="146">Fri</text></g>
+<g stroke="#EFE6D0" stroke-width="2"><line x1="962" y1="156" x2="962" y2="384"/><line x1="1044" y1="156" x2="1044" y2="384"/><line x1="1126" y1="156" x2="1126" y2="384"/><line x1="1208" y1="156" x2="1208" y2="384"/></g>
+<g class="vis c1">
+<rect x="886" y="166" width="70" height="40" rx="8" fill="#B9D2C1"/><rect x="886" y="190" width="70" height="44" rx="8" fill="#D5C19B" opacity=".9" stroke="#B3261E" stroke-width="4"/>
+<rect x="968" y="250" width="70" height="44" rx="8" fill="#E8B4BE"/><rect x="968" y="276" width="70" height="44" rx="8" fill="#B9D2C1" stroke="#B3261E" stroke-width="4"/>
+<rect x="1050" y="166" width="70" height="40" rx="8" fill="#B9D2C1"/><rect x="1132" y="300" width="70" height="44" rx="8" fill="#D5C19B"/><rect x="1214" y="166" width="70" height="40" rx="8" fill="#B9D2C1"/>
+<g font-family="DM Sans, sans-serif" font-size="28" font-weight="700" fill="#B3261E"><text x="940" y="248">!</text><text x="1022" y="342">!</text></g>
+</g>
+<g class="vis c4">
+<rect x="886" y="166" width="70" height="40" rx="8" fill="#B9D2C1"/><rect x="968" y="230" width="70" height="44" rx="8" fill="#D5C19B"/>
+<rect x="968" y="290" width="70" height="44" rx="8" fill="#E8B4BE"/><rect x="1050" y="166" width="70" height="40" rx="8" fill="#B9D2C1"/>
+<rect x="1132" y="300" width="70" height="44" rx="8" fill="#E8B4BE"/><rect x="1214" y="166" width="70" height="40" rx="8" fill="#B9D2C1"/>
+<circle cx="1270" cy="104" r="16" fill="#3FBF7A"/><path d="M1262 104 l6 6 l10 -12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+
+<rect x="300" y="640" width="1000" height="34" rx="12" fill="#B98B5E"/>
+<rect x="330" y="674" width="940" height="240" fill="#9C6F45"/>
+<rect x="330" y="674" width="940" height="14" fill="#86603B"/>
+<g class="vis a4 a5 b3 b4 c3 d1 d2">
+<rect x="420" y="575" width="62" height="68" rx="12" fill="#650E23"/>
+<path d="M482 590 q28 0 28 22 t-28 22" fill="none" stroke="#650E23" stroke-width="9"/>
+<path class="steam" d="M440 560 q-12 -22 0 -40 t0 -40" fill="none" stroke="#C9BBA0" stroke-width="5" stroke-linecap="round"/>
+<path class="steam lag" d="M462 560 q-12 -22 0 -40 t0 -40" fill="none" stroke="#C9BBA0" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g>
+<path d="M880 520 h190 a10 10 0 0 1 10 10 v110 h-210 v-110 a10 10 0 0 1 10 -10z" fill="#CFC7B6"/>
+<circle cx="975" cy="580" r="14" fill="#B6AC97"/>
+<rect x="850" y="636" width="270" height="12" rx="6" fill="#B6AC97"/>
+</g>
+
+<g id="sophie">
+<ellipse cx="700" cy="372" rx="84" ry="96" fill="#3B2418"/>
+<circle cx="700" cy="268" r="40" fill="#3B2418"/>
+<rect x="590" y="470" width="220" height="240" rx="90" fill="#3E5C76"/>
+<path d="M660 470 q40 40 80 0" fill="#33506A"/>
+<rect x="680" y="430" width="40" height="52" rx="14" fill="#E2B08F"/>
+<ellipse cx="700" cy="385" rx="68" ry="78" fill="#EBC2A2"/>
+<path d="M630 375 Q 634 300 700 298 Q 768 300 772 375 Q 748 330 700 332 Q 656 332 630 375Z" fill="#3B2418"/>
+<ellipse cx="632" cy="395" rx="10" ry="16" fill="#E2B08F"/>
+<ellipse cx="768" cy="395" rx="10" ry="16" fill="#E2B08F"/>
+<circle cx="674" cy="392" r="7" fill="#100101"/>
+<circle cx="726" cy="392" r="7" fill="#100101"/>
+<g class="vis a1 a2 b1 c1 d1">
+<path d="M656 368 l30 10 M744 368 l-30 10" stroke="#3B2418" stroke-width="7" stroke-linecap="round"/>
+<path d="M680 438 Q700 424 720 438" fill="none" stroke="#8A3B2E" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g class="vis a3 a4 a5 a6 b2 b3 b4 b5 c2 c3 c4 c5 d2 d3 d4 d5">
+<path d="M656 370 q16 -12 32 -2 M744 370 q-16 -12 -32 -2" fill="none" stroke="#3B2418" stroke-width="7" stroke-linecap="round"/>
+<path d="M676 426 Q700 450 724 426" fill="none" stroke="#8A3B2E" stroke-width="6" stroke-linecap="round"/>
+<circle cx="660" cy="418" r="11" fill="#E89A86" opacity=".55"/><circle cx="740" cy="418" r="11" fill="#E89A86" opacity=".55"/>
+</g>
+<g class="vis a1 a2">
+<path d="M612 515 L 560 600 L 618 430" fill="none" stroke="#3E5C76" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604" y="352" width="30" height="70" rx="7" fill="#1b1b1f"/>
+<circle cx="622" cy="418" r="22" fill="#EBC2A2"/>
+<path d="M788 515 L 830 615 L 770 640" fill="none" stroke="#3E5C76" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="760" cy="642" r="22" fill="#EBC2A2"/>
+</g>
+<g class="vis a3 a4 a5 a6 b1 b2 b3 b4 b5 c1 c2 c3 c4 c5 d1 d2 d3 d4 d5">
+<path d="M612 515 L 600 615 L 660 630" fill="none" stroke="#3E5C76" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M788 515 L 800 615 L 740 630" fill="none" stroke="#3E5C76" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="rotate(-8 700 600)">
+<rect x="660" y="540" width="80" height="140" rx="14" fill="#1b1b1f"/>
+<rect x="666" y="548" width="68" height="124" rx="10" fill="#650E23"/>
+<text x="700" y="606" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="30" fill="#F5F2E6">BB</text>
+<rect x="684" y="618" width="32" height="6" rx="3" fill="#C6904F"/>
+</g>
+<circle cx="666" cy="632" r="22" fill="#EBC2A2"/>
+<circle cx="734" cy="632" r="22" fill="#EBC2A2"/>
+</g>
+</g>
+<path class="vis a1 a2 b1 c1 scribble" d="M650 230 l18 -22 l12 20 l16 -24 l12 22 l16 -22 l12 20 l14 -18" fill="none" stroke="#8A1C36" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="vis a5 b4 c4 d4 sparkle" fill="#C6904F">
+<path d="M560 260 l8 20 l20 8 l-20 8 l-8 20 l-8 -20 l-20 -8 l20 -8z"/>
+<path d="M820 230 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6z"/>
+</g>
+
+<g class="vis a1 a2 a5 b1 b4 d4" id="kid">
+<rect x="1196" y="700" width="30" height="200" rx="12" fill="#3B4A63"/>
+<rect x="1234" y="700" width="30" height="200" rx="12" fill="#3B4A63"/>
+<rect x="1180" y="520" width="100" height="200" rx="40" fill="#D9A441"/>
+<circle cx="1230" cy="470" r="54" fill="#D9A27E"/>
+<path d="M1176 465 Q1180 410 1230 410 Q1284 410 1286 462 Q1260 436 1230 440 Q1196 440 1176 465Z" fill="#5A3A22"/>
+<circle cx="1212" cy="472" r="6" fill="#100101"/><circle cx="1248" cy="472" r="6" fill="#100101"/>
+<ellipse class="vis a1 a2 b1" cx="1230" cy="500" rx="9" ry="11" fill="#8A3B2E"/>
+<path class="vis a5 b4 d4" d="M1212 494 Q1230 514 1248 494" fill="none" stroke="#8A3B2E" stroke-width="6" stroke-linecap="round"/>
+<path class="vis a1 a2 b1" d="M1186 560 L 1130 600" stroke="#D9A441" stroke-width="30" stroke-linecap="round"/>
+<path class="vis a5 b4 d4" d="M1186 560 L 1150 470 M1274 560 L 1310 470" stroke="#D9A441" stroke-width="30" stroke-linecap="round"/>
+</g>
+
+<!-- ===== Story A: support calls ===== -->
+<g class="vis a1 a2 pop">
+<path d="M120 460 h420 a24 24 0 0 1 24 24 v80 a24 24 0 0 1 -24 24 h-330 l-30 30 v-30 h-60 a24 24 0 0 1 -24 -24 v-80 a24 24 0 0 1 24 -24z" fill="#fff" stroke="#E3D6B8" stroke-width="3"/>
+<text x="130" y="508" font-family="DM Sans, sans-serif" font-size="22" fill="#8A1C36" font-weight="600">ON HOLD · INTERNET PROVIDER</text>
+<text x="130" y="548" font-family="DM Sans, sans-serif" font-size="26" fill="#100101">All our agents are busy.</text>
+<text x="130" y="582" font-family="DM Sans, sans-serif" font-size="26" fill="#100101">You are number <tspan id="st-q" font-weight="700">14</tspan> in the queue.</text>
+</g>
+<g class="vis a1 a2 notes" font-family="DM Sans, sans-serif" font-size="40" fill="#C6904F">
+<text class="note n1" x="560" y="360">♪</text><text class="note n2" x="590" y="330">♫</text><text class="note n3" x="545" y="300">♪</text>
+</g>
+<g class="vis a1 pop">
+<path d="M1060 300 h300 a22 22 0 0 1 22 22 v56 a22 22 0 0 1 -22 22 h-110 l20 30 l-50 -30 h-160 a22 22 0 0 1 -22 -22 v-56 a22 22 0 0 1 22 -22z" fill="#fff" stroke="#E3D6B8" stroke-width="3"/>
+<text x="1210" y="360" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="27" fill="#100101">Mum! The wifi's down!</text>
+</g>
+<g class="vis a2 bill"><g transform="translate(-50 0) rotate(6 1150 360)">
+<rect x="980" y="170" width="340" height="400" rx="12" fill="#fff" stroke="#E3D6B8" stroke-width="3"/>
+<text x="1010" y="222" font-family="DM Sans, sans-serif" font-size="26" font-weight="700" fill="#100101">Energy bill</text>
+<text x="1010" y="254" font-family="DM Sans, sans-serif" font-size="19" fill="#6b4a50">Monthly use</text>
+<g fill="#D5C19B"><rect x="1015" y="430" width="34" height="60"/><rect x="1063" y="420" width="34" height="70"/><rect x="1111" y="425" width="34" height="65"/><rect x="1159" y="415" width="34" height="75"/></g>
+<rect class="spike" x="1207" y="290" width="44" height="200" fill="#B3261E"/>
+<rect x="1010" y="490" width="260" height="3" fill="#100101"/>
+<text x="1010" y="540" font-family="DM Sans, sans-serif" font-size="24" font-weight="700" fill="#B3261E">Twice the usual!</text>
+</g></g>
+<g class="vis a3 pop"><path d="M820 150 h500 a24 24 0 0 1 24 24 v126 a24 24 0 0 1 -24 24 h-360 l-70 40 l20 -40 h-90 a24 24 0 0 1 -24 -24 v-126 a24 24 0 0 1 24 -24z" fill="#fff" stroke="#E3D6B8" stroke-width="3"/>
+<text font-family="DM Sans, sans-serif" font-size="27" fill="#100101"><tspan x="846" y="200">"Betty, the internet's been down since</tspan><tspan x="846" y="238">Monday and this bill looks wrong.</tspan><tspan x="846" y="276">Can you sort both?"</tspan></text></g>
+<g class="vis a3 pop late"><path d="M150 470 h400 a22 22 0 0 1 22 22 v94 a22 22 0 0 1 -22 22 h-20 l-10 30 l-30 -30 h-340 a22 22 0 0 1 -22 -22 v-94 a22 22 0 0 1 22 -22z" fill="#650E23"/>
+<text font-family="DM Sans, sans-serif" font-size="20" font-weight="600" fill="#D5C19B" x="152" y="504">BETTY</text>
+<text font-family="DM Sans, sans-serif" font-size="26" fill="#F5F2E6"><tspan x="152" y="540">Of course, boss. I'll call them</tspan><tspan x="152" y="574">both and let you know.</tspan></text></g>
+<g class="vis a5 notif5"><rect x="400" y="40" width="800" height="170" rx="34" fill="#FBF9F2" stroke="#E3D6B8" stroke-width="3"/>
+<image href="img/icon.jpg" x="430" y="72" width="76" height="76" preserveAspectRatio="xMidYMid slice"/>
+<text x="526" y="94" font-family="DM Sans, sans-serif" font-size="20" font-weight="600" fill="#6b4a50" letter-spacing="1">BETTY &amp; BARRY · now</text>
+<text font-family="DM Sans, sans-serif" font-size="25" fill="#100101"><tspan x="526" y="134">Technician booked: Thursday, 8:00 to 12:00.</tspan><tspan x="526" y="172">Your energy bill was an estimate. It's being corrected.</tspan></text></g>
+
+<!-- ===== Story B: babysitter ===== -->
+<g class="vis b1 pop">
+<path d="M120 460 h440 a24 24 0 0 1 24 24 v92 a24 24 0 0 1 -24 24 h-330 l-30 30 v-30 h-80 a24 24 0 0 1 -24 -24 v-92 a24 24 0 0 1 24 -24z" fill="#fff" stroke="#E3D6B8" stroke-width="3"/>
+<text x="130" y="504" font-family="DM Sans, sans-serif" font-size="21" fill="#8A1C36" font-weight="600">MESSAGE · EMMA, BABYSITTER</text>
+<text font-family="DM Sans, sans-serif" font-size="26" fill="#100101"><tspan x="130" y="544">So sorry, I'm ill and can't</tspan><tspan x="130" y="578">come tonight.</tspan></text>
+</g>
+<g class="vis b1 pop late">
+<rect x="880" y="200" width="380" height="120" rx="18" fill="#fff" stroke="#E3D6B8" stroke-width="3"/>
+<text x="904" y="240" font-family="DM Sans, sans-serif" font-size="20" fill="#6b4a50" font-weight="600">TONIGHT</text>
+<text x="904" y="290" font-family="Playfair Display, Georgia, serif" font-size="32" fill="#100101">Dinner for two, 20:00</text>
+</g>
+<g class="vis b2 pop"><path d="M820 150 h500 a24 24 0 0 1 24 24 v88 a24 24 0 0 1 -24 24 h-360 l-70 40 l20 -40 h-90 a24 24 0 0 1 -24 -24 v-88 a24 24 0 0 1 24 -24z" fill="#fff" stroke="#E3D6B8" stroke-width="3"/>
+<text font-family="DM Sans, sans-serif" font-size="27" fill="#100101"><tspan x="846" y="200">"Betty, I need a babysitter tonight,</tspan><tspan x="846" y="238">19:30 to midnight, near home."</tspan></text></g>
+<g class="vis b2 pop late"><path d="M150 470 h400 a22 22 0 0 1 22 22 v94 a22 22 0 0 1 -22 22 h-20 l-10 30 l-30 -30 h-340 a22 22 0 0 1 -22 -22 v-94 a22 22 0 0 1 22 -22z" fill="#650E23"/>
+<text font-family="DM Sans, sans-serif" font-size="20" font-weight="600" fill="#D5C19B" x="152" y="504">BETTY</text>
+<text font-family="DM Sans, sans-serif" font-size="26" fill="#F5F2E6"><tspan x="152" y="540">Of course, boss. I'll try the</tspan><tspan x="152" y="574">best-rated sitters in turn.</tspan></text></g>
+<g class="vis b4 notif5"><rect x="400" y="40" width="800" height="170" rx="34" fill="#FBF9F2" stroke="#E3D6B8" stroke-width="3"/>
+<image href="img/icon.jpg" x="430" y="72" width="76" height="76" preserveAspectRatio="xMidYMid slice"/>
+<text x="526" y="94" font-family="DM Sans, sans-serif" font-size="20" font-weight="600" fill="#6b4a50" letter-spacing="1">BETTY &amp; BARRY · now</text>
+<text font-family="DM Sans, sans-serif" font-size="25" fill="#100101"><tspan x="526" y="134">Canal Side Babysitter is booked: tonight, 19:30 to 00:00.</tspan><tspan x="526" y="172">Dinner is still on. Enjoy your evening.</tspan></text></g>
+
+<!-- ===== Story C: the week ===== -->
+<g class="vis c2 pop"><path d="M820 150 h500 a24 24 0 0 1 24 24 v88 a24 24 0 0 1 -24 24 h-360 l-70 40 l20 -40 h-90 a24 24 0 0 1 -24 -24 v-88 a24 24 0 0 1 24 -24z" fill="#fff" stroke="#E3D6B8" stroke-width="3"/>
+<text font-family="DM Sans, sans-serif" font-size="27" fill="#100101"><tspan x="846" y="200">"Betty, sort out my week.</tspan><tspan x="846" y="238">The school runs come first."</tspan></text></g>
+<g class="vis c2 pop late"><path d="M150 470 h400 a22 22 0 0 1 22 22 v94 a22 22 0 0 1 -22 22 h-20 l-10 30 l-30 -30 h-340 a22 22 0 0 1 -22 -22 v-94 a22 22 0 0 1 22 -22z" fill="#650E23"/>
+<text font-family="DM Sans, sans-serif" font-size="20" font-weight="600" fill="#D5C19B" x="152" y="504">BETTY</text>
+<text font-family="DM Sans, sans-serif" font-size="26" fill="#F5F2E6"><tspan x="152" y="540">Of course, boss. Two things</tspan><tspan x="152" y="574">need to move. Leave it to me.</tspan></text></g>
+<g transform="translate(-290 650)"><g class="vis c4 notif5"><rect x="400" y="40" width="800" height="170" rx="34" fill="#FBF9F2" stroke="#E3D6B8" stroke-width="3"/>
+<image href="img/icon.jpg" x="430" y="72" width="76" height="76" preserveAspectRatio="xMidYMid slice"/>
+<text x="526" y="94" font-family="DM Sans, sans-serif" font-size="20" font-weight="600" fill="#6b4a50" letter-spacing="1">BETTY &amp; BARRY · now</text>
+<text font-family="DM Sans, sans-serif" font-size="25" fill="#100101"><tspan x="526" y="134">Week sorted: the dentist moved to Thursday, 17:00.</tspan><tspan x="526" y="172">The client call move to Tuesday 10:00 needs your OK.</tspan></text></g></g>
+
+<!-- ===== Story D: today's plan ===== -->
+<g class="vis d1 pop">
+<circle cx="800" cy="290" r="10" fill="#fff" stroke="#E3D6B8" stroke-width="3"/><circle cx="828" cy="252" r="16" fill="#fff" stroke="#E3D6B8" stroke-width="3"/>
+<path d="M880 120 q40 -50 110 -30 q60 -40 130 -5 q80 -20 120 30 q60 20 40 80 q30 60 -40 90 q-40 50 -120 30 q-60 40 -140 10 q-80 20 -110 -40 q-60 -30 -30 -90 q-20 -50 40 -75z" fill="#fff" stroke="#E3D6B8" stroke-width="3"/>
+<g font-family="DM Sans, sans-serif" font-size="26" fill="#6b4a50">
+<text x="910" y="160" transform="rotate(-4 910 160)">School run, 8:30?</text>
+<text x="1070" y="200" transform="rotate(5 1070 200)">Dentist… when?</text>
+<text x="930" y="250" transform="rotate(3 930 250)">Parcel slip!</text>
+<text x="1110" y="290" transform="rotate(-5 1110 290)">Swim kit?</text>
+</g></g>
+<g class="vis d2 pop">
+<path d="M820 110 h640 a24 24 0 0 1 24 24 v230 a24 24 0 0 1 -24 24 h-500 l-80 50 l24 -50 h-84 a24 24 0 0 1 -24 -24 v-230 a24 24 0 0 1 24 -24z" fill="#650E23"/>
+<text x="846" y="152" font-family="DM Sans, sans-serif" font-size="20" font-weight="600" letter-spacing="2" fill="#D5C19B">BETTY · TODAY'S PLAN</text>
+<g font-family="DM Sans, sans-serif" font-size="26" fill="#F5F2E6">
+<text class="vis d2 rowin" style="transition-delay:.6s" x="846" y="200"><tspan font-weight="700" fill="#C6904F">8:30 </tspan> School drop-off</text>
+<text class="vis d2 rowin" style="transition-delay:1.4s" x="846" y="244"><tspan font-weight="700" fill="#C6904F">13:00</tspan> Lunch with Marie, Café Lou</text>
+<text class="vis d2 rowin" style="transition-delay:2.2s" x="846" y="288"><tspan font-weight="700" fill="#C6904F">17:00</tspan> Leo's dentist, Centrum Practice</text>
+<text class="vis d2 rowin" style="transition-delay:3s" x="846" y="332"><tspan font-weight="700" fill="#C6904F">Tip </tspan> Post office closes at 18:00. Take the slip.</text>
+</g></g>
+<g class="vis d3 notif5"><rect x="400" y="40" width="800" height="170" rx="34" fill="#FBF9F2" stroke="#E3D6B8" stroke-width="3"/>
+<image href="img/icon.jpg" x="430" y="72" width="76" height="76" preserveAspectRatio="xMidYMid slice"/>
+<text x="526" y="94" font-family="DM Sans, sans-serif" font-size="20" font-weight="600" fill="#6b4a50" letter-spacing="1">BETTY &amp; BARRY · now</text>
+<text font-family="DM Sans, sans-serif" font-size="25" fill="#100101"><tspan x="526" y="134">Leave in 15 minutes for Leo's dentist at 17:00.</tspan><tspan x="526" y="172">Traffic is light. Leo's swim kit is by the door.</tspan></text></g>
+<g class="vis d4 pop"><path d="M150 470 h400 a22 22 0 0 1 22 22 v94 a22 22 0 0 1 -22 22 h-20 l-10 30 l-30 -30 h-340 a22 22 0 0 1 -22 -22 v-94 a22 22 0 0 1 22 -22z" fill="#650E23"/>
+<text font-family="DM Sans, sans-serif" font-size="20" font-weight="600" fill="#D5C19B" x="152" y="504">BETTY</text>
+<text font-family="DM Sans, sans-serif" font-size="26" fill="#F5F2E6"><tspan x="152" y="540">All done today, boss. Tomorrow:</tspan><tspan x="152" y="574">bin day and swimming at 16:00.</tspan></text></g>
+
+<!-- ===== Betty's panel ===== -->
+<g class="vis a4 b3 c3 panel">
+<rect x="880" y="60" width="680" height="780" rx="40" fill="url(#g-panel)"/>
+<rect x="896" y="76" width="648" height="748" rx="30" fill="none" stroke="#D5C19B" stroke-width="3" stroke-dasharray="12 10" opacity=".7"/>
+<text x="930" y="134" font-family="DM Sans, sans-serif" font-size="22" font-weight="600" letter-spacing="3" fill="#C6904F">MEANWHILE, BETTY</text>
+<rect x="930" y="160" width="290" height="120" rx="18" fill="#2a0a11" stroke="#8A1C36" stroke-width="2"/>
+<text x="950" y="196" font-family="DM Sans, sans-serif" font-size="18" fill="#D5C19B" id="st-qlabel">ON HOLD · QUEUE</text>
+<text x="950" y="254" font-family="Playfair Display, Georgia, serif" font-size="46" font-weight="700" fill="#F5F2E6" id="st-q2">9</text>
+<circle cx="1196" cy="190" r="9" fill="#C6904F" id="st-led"/>
+<g class="notes" font-family="DM Sans, sans-serif" font-size="36" fill="#C6904F" id="st-notes">
+<text class="note n1" x="1360" y="270">♪</text><text class="note n2" x="1400" y="240">♫</text><text class="note n3" x="1380" y="210">♪</text>
+</g>
+<ellipse cx="1260" cy="420" rx="80" ry="84" fill="#2A1712"/>
+<rect x="1160" y="490" width="200" height="170" rx="70" fill="#8A1C36"/>
+<path d="M1232 490 l28 52 l28 -52z" fill="#F5F2E6"/>
+<circle cx="1260" cy="572" r="6" fill="#C6904F"/><circle cx="1260" cy="602" r="6" fill="#C6904F"/>
+<rect x="1242" y="450" width="36" height="46" rx="12" fill="#B57C56"/>
+<ellipse cx="1260" cy="410" rx="62" ry="70" fill="#C68B63"/>
+<path d="M1198 400 Q 1200 352 1260 350 Q 1322 352 1322 400 Q 1300 372 1260 374 Q 1220 374 1198 400Z" fill="#2A1712"/>
+<path d="M1192 352 Q1196 300 1260 296 Q1324 300 1328 352Z" fill="#1d3a28"/>
+<rect x="1192" y="338" width="136" height="14" fill="#C6904F"/>
+<ellipse cx="1260" cy="354" rx="80" ry="12" fill="#12261A"/>
+<path d="M1232 410 q10 8 20 0 M1268 410 q10 8 20 0" fill="none" stroke="#100101" stroke-width="5" stroke-linecap="round"/>
+<path d="M1240 440 Q1260 456 1280 440" fill="none" stroke="#6a2a22" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1196" cy="414" r="15" fill="#100101"/>
+<path d="M1200 428 Q1210 462 1238 462" fill="none" stroke="#100101" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1240" cy="462" r="6" fill="#100101"/>
+<rect x="930" y="640" width="580" height="30" rx="10" fill="#2a0a11"/>
+<rect x="1400" y="596" width="46" height="46" rx="10" fill="#F5F2E6"/>
+<path d="M1446 606 q20 0 20 14 t-20 14" fill="none" stroke="#F5F2E6" stroke-width="6"/>
+<path class="steam" d="M1414 586 q-10 -18 0 -34 t0 -34" fill="none" stroke="#D5C19B" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+<path class="steam lag" d="M1432 586 q-10 -18 0 -34 t0 -34" fill="none" stroke="#D5C19B" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+<path d="M1180 560 L1150 640 M1340 560 L1370 640" stroke="#8A1C36" stroke-width="36" stroke-linecap="round"/>
+<g class="vis a4"><g id="st-say" opacity="0">
+<rect x="930" y="700" width="580" height="104" rx="22" fill="#F5F2E6"/>
+<text font-family="DM Sans, sans-serif" font-size="25" fill="#100101"><tspan x="954" y="742">"Hello, I'm Betty, an AI assistant calling</tspan><tspan x="954" y="778">for Sophie about her internet."</tspan></text>
+</g></g>
+<g class="vis b3 c3"><rect x="930" y="690" width="580" height="120" rx="22" fill="#F5F2E6"/></g>
+<g class="vis b3 rowin" style="transition-delay:2.6s"><circle cx="958" cy="730" r="14" fill="#B3261E"/><path d="M952 724 l12 12 M964 724 l-12 12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><text x="984" y="738" font-family="DM Sans, sans-serif" font-size="24" fill="#100101">Centrum Babysitter: no one free tonight</text></g>
+<g class="vis b3 rowin" style="transition-delay:6.0s"><circle cx="958" cy="778" r="14" fill="#3FBF7A"/><path d="M951 778 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="984" y="786" font-family="DM Sans, sans-serif" font-size="24" fill="#100101">Canal Side Babysitter: booked for 19:30</text></g>
+<g class="vis c3 rowin" style="transition-delay:2.4s"><circle cx="958" cy="730" r="14" fill="#3FBF7A"/><path d="M951 730 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="984" y="738" font-family="DM Sans, sans-serif" font-size="24" fill="#100101">Dentist moved to Thu 17:00 (Betty called)</text></g>
+<g class="vis c3 rowin" style="transition-delay:5.0s"><circle cx="958" cy="778" r="14" fill="#3FBF7A"/><path d="M951 778 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="984" y="786" font-family="DM Sans, sans-serif" font-size="24" fill="#100101">Client call to Tue 10:00, sent for your OK</text></g>
+</g>
+
+<!-- End card -->
+<g class="vis a6 b5 c5 d5">
+<rect width="1600" height="900" fill="url(#g-end)"/>
+<rect x="24" y="24" width="1552" height="852" rx="40" fill="none" stroke="#D5C19B" stroke-width="3" stroke-dasharray="14 12" opacity=".6"/>
+<image href="img/icon.jpg" x="680" y="150" width="240" height="240"/>
+<text x="800" y="490" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="84" font-weight="600" fill="#F5F2E6">Betty &amp; Barry</text>
+<text x="800" y="568" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="44" fill="#D5C19B">They know what's next, and take care of it.</text>
+<text x="800" y="660" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="26" letter-spacing="4" fill="#C6904F">FRANCE · BELGIUM · NETHERLANDS · LUXEMBOURG</text>
+</g>
+</svg>
+      </div>
+      <div class="story-bar">
+        <div class="story-steps" id="st-steps"></div>
+        <div class="story-cap"><p id="st-cap"></p><button class="sound-btn" id="st-sound" type="button" aria-pressed="false"><svg><use href="#sound-off"/></svg><span>Play with sound</span></button><button class="demo-btn story-btn" id="st-play" type="button" aria-label="Pause story"><svg><use href="#pause"/></svg></button></div>
+      </div>
+      <p class="note">Illustrated stories. Sophie picked Betty as her assistant; Barry does exactly the same. Sophie and her family are made-up examples of the people we build for.</p>
+    </div>
+  </section>
+
+  
+
+  <section class="flow-band">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 style="margin-top:12px">From knowing to doing.</h2>
+      <p class="lede" style="margin-top:16px">Organiser, scheduler, caller and reminder in one assistant on your smartphone.</p>
+      <div class="steps"><div class="step"><div class="iphone"><div class="screen" role="img" aria-label="Concept screen: today's plan"><div class="cs cs-today"><div class="sb dk"><span>9:41</span><span class="sbi"><i></i><i></i><i></i><b></b></span></div>
+<div class="hdr in" style="--d:0"><div class="av"><svg class="av-ic"><use href="#cap"/></svg></div><div><p class="hi">Good morning, Sophie</p><p class="hsub">Tuesday 24 Nov · 12° · rain from 8:30</p></div></div>
+<p class="sec in" style="--d:0.3">Today</p>
+<div class="card tl in" style="--d:0.45">
+<div class="ev"><b>8:30</b><div><p>School drop-off</p><small>Leo · Rue des Lilas</small></div></div>
+<div class="ev"><b>13:00</b><div><p>Lunch with Marie</p><small>Café Lou · booked</small></div></div>
+<div class="ev"><b>17:00</b><div><p>Leo's dentist</p><small>Centrum Practice · leave 16:30</small></div></div>
+</div>
+<div class="card tip in" style="--d:0.9"><p class="tag">Smart tip</p><p>Rain from 8:30. Leave 10 minutes early, the umbrella is in the hall.</p></div>
+<div class="card done2 in" style="--d:1.05"><p class="tag">Done for you</p><p>Booked Leo's dentist · Renewed the swim pass</p></div>
+<div class="askbar in" style="--d:1.2"><span>Ask Betty &amp; Barry…</span><i class="mic"></i></div>
+</div></div></div><h3 style="margin-top:18px">Plans your day</h3><p>A morning brief with what is on, where to be, and a smart tip for the weather.</p></div><div class="step"><div class="iphone"><div class="screen" role="img" aria-label="Concept screen: this week"><div class="cs"><div class="sb"><span>9:41</span><span class="sbi"><i></i><i></i><i></i><b></b></span></div>
+<p class="ttl">This week</p><p class="tsub">2 clashes fixed · 1 needs your OK</p>
+<div class="card wk"><div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+<div class="grid5">
+<div><i class="b g" style="top:4%;height:14%"></i><i class="b p" style="top:46%;height:16%"></i></div>
+<div><i class="b g" style="top:4%;height:14%"></i><i class="b y" style="top:26%;height:16%"></i></div>
+<div><i class="b g" style="top:4%;height:14%"></i><i class="b ghost" style="top:60%;height:16%"></i></div>
+<div><i class="b g" style="top:4%;height:14%"></i><i class="b p" style="top:60%;height:16%"></i><i class="b r moved" style="top:30%;height:16%"></i></div>
+<div><i class="b g" style="top:4%;height:14%"></i><i class="b y ok" style="top:26%;height:16%"></i></div>
+</div></div>
+<div class="card row2"><span class="ico mv"></span><p>Dentist moved to Thu 17:00. Betty &amp; Barry called the clinic.</p></div>
+<div class="card row2"><span class="ico q"></span><p>Client call to Fri 10:00? <b class="yes">Approve</b></p></div>
+</div></div></div><h3 style="margin-top:18px">Fixes your week</h3><p>Spots clashes, moves what can move, and asks before changing anything with other people.</p></div><div class="step"><div class="iphone"><div class="screen" role="img" aria-label="Concept screen: on a call"><div class="cs cs-call"><div class="sb dk"><span>9:41</span><span class="sbi"><i></i><i></i><i></i><b></b></span></div>
+<div class="callhd in" style="--d:0"><div class="ring"><div class="av big"><svg class="av-ic"><use href="#cap"/></svg></div></div><p class="ct">Betty is on the call</p><p class="cs2">Energy supplier · support line</p>
+<div class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="tr">
+<p class="ln biz in" style="--d:0.6"><b>Supplier</b>Thanks for waiting. How can I help?</p>
+<p class="ln me in" style="--d:1.4"><b>Betty</b>I'm an AI assistant calling for Sophie. Her November bill looks twice the usual.</p>
+<p class="ln biz in" style="--d:2.4"><b>Supplier</b>I see. It used an estimated reading.</p>
+<p class="ln me in" style="--d:3.2"><b>Betty</b>Could you correct it if she sends a meter photo?</p>
+</div></div></div></div><h3 style="margin-top:18px">Makes the call</h3><p>Waits on hold, explains clearly as an AI assistant, and gets an answer.</p></div><div class="step"><div class="iphone"><div class="screen" role="img" aria-label="Concept screen: coming up"><div class="cs"><div class="sb"><span>9:41</span><span class="sbi"><i></i><i></i><i></i><b></b></span></div>
+<p class="ttl">Coming up</p><p class="tsub">Before it's too late</p>
+<div class="card lst">
+<div class="it"><span class="dot r"></span><div><p>Car insurance renewal</p><small>in 12 days · compare quotes?</small></div><b>Handle it</b></div>
+<div class="it"><span class="dot y"></span><div><p>Passport renewal</p><small>expires March · slot booked</small></div><b class="dn">Done</b></div>
+<div class="it"><span class="dot g"></span><div><p>Leo's swim kit</p><small>Thursday · by the door</small></div><b class="dn">Set</b></div>
+<div class="it"><span class="dot p"></span><div><p>Marie's birthday</p><small>Sunday · gift reminder Sat</small></div><b class="dn">Set</b></div>
+<div class="it"><span class="dot y"></span><div><p>Boiler service</p><small>due this month</small></div><b>Book it</b></div>
+</div></div></div></div><h3 style="margin-top:18px">Remembers for you</h3><p>Renewals, birthdays and kit for school, flagged while there is still time.</p></div></div>
+      <p class="note">Concept designs. Our working prototype already plans, finds places and makes the booking call; the rest is on the roadmap.</p>
+    </div>
+  </section>
+
+  <section id="use-cases">
+    <div class="wrap">
+      <p class="eyebrow">Betty &amp; Barry as your caller</p>
+      <h2 style="margin-top:12px">The calls everyone dreads. Betty &amp; Barry make them.</h2>
+      <p class="lede" style="margin-top:16px">Hold music, menus of options, being passed between departments and explaining the same thing three times. Betty &amp; Barry sit through it calmly, stick to the facts you gave and come back with an answer.</p>
+      <div class="uc-hero">
+        <div class="uc-big">
+          <p class="eyebrow">Phone and internet provider</p>
+          <h3>“My internet has been down since Monday.”</h3>
+          <dl class="uc-row"><dt>The hassle</dt><dd>Waiting on hold, working through the menu, then repeating your customer number and the whole story to each new agent.</dd></dl>
+          <dl class="uc-row"><dt>Betty &amp; Barry</dt><dd>Waits in the queue for you, gives the details you approved, asks for a technician visit or a refund for the days without service, and gets a ticket number.</dd></dl>
+          <dl class="uc-row"><dt>You get</dt><dd class="you">“A technician comes Thursday morning. Your ticket number is in History.”</dd></dl>
+        </div>
+        <div class="uc-big">
+          <p class="eyebrow">Energy bill</p>
+          <h3>“Why is this month's bill twice the usual?”</h3>
+          <dl class="uc-row"><dt>The hassle</dt><dd>A sudden spike, a bill you don't understand, and a support line that keeps you waiting just to explain it.</dd></dl>
+          <dl class="uc-row"><dt>Betty &amp; Barry</dt><dd>Calls your supplier with the meter readings you share, asks whether it was an estimated reading, and requests a correction or a payment plan.</dd></dl>
+          <dl class="uc-row"><dt>You get</dt><dd class="you">“It was an estimate. Send a meter photo and they will reissue the bill.”</dd></dl>
+        </div>
+      </div>
+      <div class="uc-grid">
+        <div class="uc"><span class="k">Subscriptions</span><h3>Cancel what you no longer use</h3><p>The gym, the streaming add-on or the magazine that only cancels by phone.</p><q>Cancelled from the 1st. No more payments.</q></div>
+        <div class="uc"><span class="k">Insurance</span><h3>Chase a claim</h3><p>Ask where a claim stands and what is still missing, without calling every week.</p><q>They need one more invoice, then it is paid.</q></div>
+        <div class="uc"><span class="k">Deliveries</span><h3>Sort out a missed parcel</h3><p>Book a new delivery slot or a pickup point when you were out.</p><q>Redelivery booked for Saturday.</q></div>
+        <div class="uc"><span class="k">Home</span><h3>Get quotes from tradespeople</h3><p>Call three plumbers or electricians and compare prices and dates.</p><q>Two quotes in. The earliest can come Wednesday.</q></div>
+        <div class="uc"><span class="k">Family</span><h3>Book for the whole family</h3><p>Doctor, dentist and haircuts arranged around school and work.</p><q>Both kids booked back to back on Friday.</q></div>
+        <div class="uc"><span class="k">Small business</span><h3>Chase a supplier</h3><p>Follow up a late order or a wrong invoice while you serve customers.</p><q>The corrected invoice comes by email today.</q></div>
+      </div>
+      <p class="note">Our prototype shows the booking flow today. Support and complaint calls like these are what we are building next. You always approve what Betty &amp; Barry may say and share before any call.</p>
+    </div>
+  </section>
+
+  <section id="voices" class="flow-band">
+    <div class="wrap">
+      <p class="eyebrow">Two personas, one assistant</p>
+      <h2 style="margin-top:12px">Choose who speaks for you.</h2>
+      <p class="lede" style="margin-top:16px">Betty and Barry can do exactly the same things. Pick the voice you prefer. Both speak softly and politely, the way a good concierge would.</p>
+      <div class="personas">
+        <div class="persona">
+          <div class="tag"><span class="badge"><svg><use href="#cap"/></svg></span><div><h3>Betty</h3><p>Wears the cap.</p></div></div>
+          <p>Warm, calm and precise. "Hello, I'm Betty, an AI assistant calling for Sophie. I'd like to book a dental check-up, please."</p>
+          <button class="btn play" id="play-betty" data-src="audio/betty.mp3" aria-pressed="false"><svg><use href="#play"/></svg><span>Hear Betty</span></button>
+        </div>
+        <div class="persona">
+          <div class="tag"><span class="badge"><svg><use href="#bow"/></svg></span><div><h3>Barry</h3><p>Wears the bow tie.</p></div></div>
+          <p>Steady and courteous. "Good afternoon, I'm Barry, an AI assistant calling for Michael. He'd like a table for two this Saturday at eight."</p>
+          <button class="btn play" id="play-barry" data-src="audio/barry.mp3" aria-pressed="false"><svg><use href="#play"/></svg><span>Hear Barry</span></button>
+        </div>
+      </div>
+      <p class="note">Voice samples from our current test voices.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">What's in version one</p>
+      <h2 style="margin-top:12px">Organiser, scheduler, reminder, caller and helper.</h2>
+      <div class="features">
+        <div class="feat"><span class="k">Organiser</span><h3>Your day, planned</h3><p>A morning brief of what is on, where to be and what to bring.</p></div>
+        <div class="feat"><span class="k">Scheduler</span><h3>A calendar that fits</h3><p>Spots clashes, moves what can move and only offers times that work.</p></div>
+        <div class="feat"><span class="k">Reminder</span><h3>Before it's too late</h3><p>Renewals, check-ups, bills and deadlines, flagged while there is still time.</p></div>
+        <div class="feat"><span class="k">Helper</span><h3>Smart tips</h3><p>Leave earlier for traffic, pack the swim kit, the post office closes at six.</p></div>
+        <div class="feat"><span class="k">Caller</span><h3>Calls on your behalf</h3><p>Books, moves and cancels by phone, and waits on hold so you don't.</p></div>
+        <div class="feat"><span class="k">Always</span><h3>Your OK first</h3><p>Talk or type in four languages. Nothing goes out to anyone without your approval.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy">
+    <div class="wrap priv-grid">
+      <div>
+        <p class="eyebrow">Privacy by design</p>
+        <h2 style="margin-top:12px">Your life stays on your phone.</h2>
+        <p class="lede" style="margin-top:16px">Your voice and your request are understood on your phone itself. When you approve a call, only a short task card leaves the device.</p>
+        <div class="priv-list">
+          <div><svg><use href="#shield"/></svg><div><b>On-device first</b><p>We prefer the on-device models from Apple and Google, so personal context does not travel.</p></div></div>
+          <div><svg><use href="#shield"/></svg><div><b>EU data residency, GDPR from day one</b><p>Built to keep European users' data in Europe.</p></div></div>
+          <div><svg><use href="#shield"/></svg><div><b>Honest on every call</b><p>Betty &amp; Barry always say they are AI assistants calling on your behalf.</p></div></div>
+          <div><svg><use href="#shield"/></svg><div><b>Minimal search</b><p>Only "dentist" and the area are sent to search. Never your name or exact location.</p></div></div>
+        </div>
+      </div>
+      <div class="card-demo" aria-label="Example task card">
+        <p class="label">The only thing that leaves your phone</p>
+        <dl>
+          <dt>Task</dt><dd>A dental check-up</dd>
+          <dt>Call</dt><dd>Centrum Practice (Dentist)</dd>
+          <dt>Times</dt><dd>Mon 23 or Tue 24 Nov, 09:00 to 17:00</dd>
+          <dt>Speak</dt><dd>English, as Betty</dd>
+        </dl>
+        <p class="disclose">"Hello, I'm Betty, an AI assistant calling for Sophie about a dental check-up."</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Market and plan</p>
+      <h2 style="margin-top:12px">Starting where four languages meet.</h2>
+      <div class="market">
+        <div class="mk"><p class="eyebrow">Launch market</p><p class="big">France, Belgium, the Netherlands, Luxembourg</p><div class="chips"><span class="chip">FR</span><span class="chip">BE</span><span class="chip">NL</span><span class="chip">LU</span></div></div>
+        <div class="mk"><p class="eyebrow">Languages at launch</p><p class="big">English, French, Dutch, Spanish</p><p>German and Luxembourgish to follow.</p></div>
+        <div class="mk"><p class="eyebrow">Platforms</p><p class="big">Your smartphone</p><p>iPhone first, then Android. Native apps, with a backend built to serve Europe and Asia.</p></div>
+      </div>
+      <div class="roadmap">
+        <div class="rm now"><p class="when">Now</p><b>Working prototype</b><p>Ask, pick a real place, approve, and see the call through to a booking.</p></div>
+        <div class="rm"><p class="when">Next</p><b>Live calls and private beta</b><p>Real calls to businesses, plus support calls to phone, energy and insurance companies, with early users in our launch countries.</p></div>
+        <div class="rm"><p class="when">Then</p><b>App Store launch, then Android</b><p>Family sharing, medical booking and a small business pack.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow-band">
+    <div class="wrap">
+      <p class="eyebrow">The founders</p>
+      <h2 style="margin-top:12px">A small team, moving fast.</h2>
+      <div class="team">
+        <div class="person"><span class="mono">JB</span><div><b>Julie Binon</b><p>Co-founder and CEO</p></div></div>
+        <div class="person"><span class="mono">KP</span><div><b>Krishna Kumar Arumuga Pandian</b><p>Co-founder and CTO</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="join">
+        <p class="eyebrow">Be first in line</p>
+        <h2 style="margin-top:12px">Let Betty &amp; Barry take something off your mind.</h2>
+        <p class="lede">We are opening a private beta in France and the Benelux. Leave your details to hear when it starts.</p>
+        <form id="waitlist" class="wl" novalidate>
+          <div class="wl-row">
+            <div class="fld"><label for="wl-name">Your name</label><input id="wl-name" type="text" autocomplete="name" placeholder="Sophie Martin"></div>
+            <div class="fld"><label for="wl-email">Email</label><input id="wl-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+          </div>
+          <div class="wl-row">
+            <div class="fld"><label for="wl-country">Country</label><select id="wl-country"><option>France</option><option>Belgium</option><option>Netherlands</option><option>Luxembourg</option><option>Somewhere else</option></select></div>
+            <div class="fld"><label for="wl-lang">Language you'd use</label><select id="wl-lang"><option>English</option><option>Français</option><option>Nederlands</option><option>Español</option></select></div>
+          </div>
+          <fieldset class="fld"><legend>Which describes you best?</legend><div class="chipset"><label class="chipopt"><input type="radio" name="who" id="wl-who-0" value="Busy parent"><span>Busy parent</span></label><label class="chipopt"><input type="radio" name="who" id="wl-who-1" value="Busy professional"><span>Busy professional</span></label><label class="chipopt"><input type="radio" name="who" id="wl-who-2" value="Small business owner"><span>Small business owner</span></label><label class="chipopt"><input type="radio" name="who" id="wl-who-3" value="Something else"><span>Something else</span></label></div></fieldset>
+          <fieldset class="fld"><legend>What would you hand over first?</legend><div class="chipset"><label class="chipopt"><input type="checkbox" name="first" id="wl-first-0" value="Daily plan and reminders"><span>Daily plan and reminders</span></label><label class="chipopt"><input type="checkbox" name="first" id="wl-first-1" value="Organising my calendar"><span>Organising my calendar</span></label><label class="chipopt"><input type="checkbox" name="first" id="wl-first-2" value="Booking appointments"><span>Booking appointments</span></label><label class="chipopt"><input type="checkbox" name="first" id="wl-first-3" value="Support and complaint calls"><span>Support and complaint calls</span></label><label class="chipopt"><input type="checkbox" name="first" id="wl-first-4" value="Family logistics"><span>Family logistics</span></label><label class="chipopt"><input type="checkbox" name="first" id="wl-first-5" value="Email and life admin"><span>Email and life admin</span></label></div></fieldset>
+          <div class="wl-row">
+            <fieldset class="fld"><legend>Your phone</legend><div class="chipset"><label class="chipopt"><input type="radio" name="phone" id="wl-phone-0" value="iPhone"><span>iPhone</span></label><label class="chipopt"><input type="radio" name="phone" id="wl-phone-1" value="Android"><span>Android</span></label></div></fieldset>
+            <fieldset class="fld"><legend>Your assistant</legend><div class="chipset"><label class="chipopt"><input type="radio" name="persona" id="wl-persona-0" value="Betty"><span>Betty</span></label><label class="chipopt"><input type="radio" name="persona" id="wl-persona-1" value="Barry"><span>Barry</span></label><label class="chipopt"><input type="radio" name="persona" id="wl-persona-2" value="Either"><span>Either</span></label></div></fieldset>
+          </div>
+          <label class="consent" for="wl-consent"><input type="checkbox" id="wl-consent"><span>I'd like to hear about the private beta. You can unsubscribe at any time, and we keep your details in the EU.</span></label>
+          <p class="wl-err" id="wl-err" hidden></p>
+          <button class="btn btn-gold" type="submit">Join the waitlist</button>
+        </form>
+        <p class="thanks" id="thanks" hidden>Thank you. The waitlist opens soon and nothing was stored yet, so come and say hello to Julie and Krishna after the pitch.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Betty &amp; Barry · Your personal assistants</span><span>Prototype screens shown. Calls in the prototype are simulated.</span></div>
+</footer>
+
+<script>
+(function(){
+  var current=null, currentBtn=null;
+  function setBtn(btn,on){
+    btn.setAttribute('aria-pressed', on?'true':'false');
+    btn.querySelector('use').setAttribute('href', on?'#pause':'#play');
+  }
+  document.querySelectorAll('.play').forEach(function(btn){
+    var audio=new Audio(btn.dataset.src); audio.preload='none';
+    audio.addEventListener('ended',function(){setBtn(btn,false)});
+    btn.addEventListener('click',function(){
+      if(current && current!==audio){current.pause();current.currentTime=0;setBtn(currentBtn,false)}
+      if(audio.paused){audio.play().then(function(){setBtn(btn,true)}).catch(function(){setBtn(btn,false)});current=audio;currentBtn=btn}
+      else{audio.pause();setBtn(btn,false)}
+    });
+  });
+  // Animated demo
+  var demo=document.getElementById('demo');
+  if(demo){
+    var $=function(id){return document.getElementById(id)};
+    var scenes=demo.querySelectorAll('.scene'), steps=$('d-steps').querySelectorAll('button');
+    var caps=['Betty & Barry know your day before you do.','They suggest what needs doing. You tap yes.','When it takes a call, they make it.','Done, with a reminder for the next step.'];
+    var DUR=[5200,5200,6800,4800];
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cur=-1, tm=0, raf=0, playing=!reduce, start=0;
+    function show(i){
+      clearTimeout(tm);cancelAnimationFrame(raf);
+      scenes.forEach(function(s,k){s.classList.toggle('on',k===i);s.classList.toggle('off',k!==i&&k===cur)});
+      cur=i;$('d-cap').textContent=caps[i];
+      steps.forEach(function(b,k){b.classList.toggle('done',k<i);b.classList.toggle('cur',k===i);b.querySelector('i').style.width=k<i?'100%':'0'});
+      var bar=steps[i].querySelector('i');
+      if(!playing){bar.style.width='100%';return}
+      start=performance.now();
+      (function tick(){var p=Math.min(1,(performance.now()-start)/DUR[i]);bar.style.width=p*100+'%';if(p<1)raf=requestAnimationFrame(tick)})();
+      tm=setTimeout(function(){show((i+1)%scenes.length)},DUR[i]);
+    }
+    function setPlay(p){playing=p;$('d-play').setAttribute('aria-label',p?'Pause demo':'Play demo');$('d-play').querySelector('use').setAttribute('href',p?'#pause':'#play')}
+    $('d-play').addEventListener('click',function(){setPlay(!playing);show(cur)});
+    steps.forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.go)})});
+    setPlay(playing);show(0);
+  }
+  // Stories
+  var sv=document.getElementById('story-svg');
+  if(sv){
+    var g=function(id){return document.getElementById(id)};
+    var STORIES=[
+      {k:'d',tab:"Today's plan",sc:[['Morning','7:15 on a school day. Sophie\'s head is already full.',5500],
+        ['The brief','Before she asks, Betty reads out the day: what, where and when.',7500],
+        ['Reminder','At 16:15, Betty nudges her to leave for Leo\'s dentist, with a tip.',6000],
+        ['Evening','Day done. Betty already has tomorrow covered.',6000],
+        ['Betty & Barry','Betty & Barry. Your personal assistants.',4000]]},
+      {k:'c',tab:'A week that fits',sc:[['Clashes','Sunday night. School runs, a dentist visit and a client call land on the same days.',6000],
+        ['Ask Betty','One sentence to Betty, with the one rule that matters.',6000],
+        ['The plan','Betty moves what can move, and calls the dentist to change the time.',8000],
+        ['Sorted','A week that fits. Betty asks first before changing anything that involves other people.',6500],
+        ['Betty & Barry','Betty & Barry. Your personal assistants.',4000]]},
+      {k:'b',tab:'Babysitter tonight',sc:[['Cancelled','Friday, 18:00. Dinner is booked for 20:00, and the babysitter just cancelled.',6000],
+        ['Ask Betty','Sophie asks Betty to find someone for tonight.',6000],
+        ['The call','Betty calls sitters nearby, one after another, until one is free.',9000],
+        ['Sorted','A sitter is booked for 19:30. Dinner is still on.',6000],
+        ['Betty & Barry','Betty & Barry. Your personal assistants.',4000]]},
+      {k:'a',tab:'Support calls',sc:[['On hold','Monday, 8:40. Sophie has been on hold with her internet provider for twenty minutes.',6000],
+        ['The bill','Then the energy bill lands. Twice the usual, and another support line to call.',5500],
+        ['Ask Betty','So she asks Betty, once, in her own words.',6000],
+        ['The call','Betty waits in the queues, calmly, while Sophie gets on with her morning.',8500],
+        ['Sorted','Both problems sorted. Sophie never heard the hold music again.',6500],
+        ['Betty & Barry','Betty & Barry. Your personal assistants.',4000]]}];
+    var END=[['N','Betty and Barry. Your personal assistants. They know what\'s next, and take care of it.']];
+    var VO={
+      a1:[['N','Monday, eight forty. Sophie has been on hold with her internet provider for twenty minutes.'],['H','All our agents are busy. You are number fourteen in the queue.'],['K','Mum! The wifi is down!']],
+      a2:[['N','Then the energy bill lands. Twice the usual, and another support line to call.']],
+      a3:[['S','Betty, the internet has been down since Monday, and this bill looks wrong. Can you sort both?'],['B','Of course, boss. I will call them both and let you know.']],
+      a4:[['N','Betty waits in the queue, calmly, while Sophie gets on with her morning.'],['B','Hello, I am Betty, an AI assistant calling for Sophie about her internet.']],
+      a5:[['B','Technician booked for Thursday, eight to twelve. And your energy bill was an estimate. It is being corrected.']],
+      a6:END,
+      b1:[['N','Friday, six o\'clock. Dinner is booked for eight, and the babysitter just cancelled.']],
+      b2:[['S','Betty, I need a babysitter tonight, from half past seven to midnight, near home.'],['B','Of course, boss. I will try the best-rated sitters in turn.']],
+      b3:[['N','Betty calls sitters nearby, one after another.'],['H','Sorry, no one is free tonight.'],['B','Thank you anyway. Trying the next one.'],['H','Yes, we can do half past seven.'],['B','Wonderful. Please book it for Sophie.']],
+      b4:[['B','Canal Side Babysitter is booked for half past seven. Dinner is still on. Enjoy your evening.']],
+      b5:END,
+      c1:[['N','Sunday night. School runs, a dentist visit and a client call all land on the same days.']],
+      c2:[['S','Betty, sort out my week. The school runs come first.'],['B','Of course, boss. Two things need to move. Leave it to me.']],
+      c3:[['N','Betty moves what can move, and calls the dentist to change the time.']],
+      c4:[['B','Your week is sorted. The dentist is now Thursday at five. Moving the client call needs your OK.']],
+      c5:END,
+      d1:[['N','Seven fifteen on a school day. Sophie\'s head is already full.']],
+      d2:[['B','Good morning, boss. Eight thirty, school drop-off. One o\'clock, lunch with Marie at Café Lou. Five o\'clock, Leo\'s dentist. And the post office closes at six, so take the parcel slip.']],
+      d3:[['B','Leave in fifteen minutes for Leo\'s dentist. Traffic is light, and his swim kit is by the door.']],
+      d4:[['B','All done today, boss. Tomorrow is bin day, and swimming at four.']],
+      d5:END};
+    var CV={N:'buttery',B:'airy',S:'glassy',H:'rounded',K:'glassy'};
+    var WV={N:{pitch:1,rate:1},B:{pitch:1.15,rate:.98},S:{pitch:1.05,rate:1.03},H:{pitch:.8,rate:1},K:{pitch:1.6,rate:1.1}};
+    var sound=false, tts=null, ssv=null, speechTok=0;
+    try{window.claude&&claude.use&&claude.use('tts').then(function(t){tts=t}).catch(function(){})}catch(e){}
+    function pickVoices(){try{var vs=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang)});if(!vs.length)return;
+      var f=vs.filter(function(v){return /female|samantha|karen|serena|moira|tessa|zira|susan|libby|sonia|aria|jenny/i.test(v.name)}), m=vs.filter(function(v){return /male|daniel|alex|arthur|oliver|ryan|guy|david|george|fred/i.test(v.name)&&!/female/i.test(v.name)});
+      ssv={N:(m[0]||vs[0]),B:(f[0]||vs[0]),S:(f[1]||f[0]||vs[1]||vs[0]),H:(m[1]||m[0]||vs[0]),K:(f[0]||vs[0])}}catch(e){}}
+    if('speechSynthesis' in window){pickVoices();try{speechSynthesis.onvoiceschanged=pickVoices}catch(e){}}
+    function stopSpeech(){speechTok++;try{tts&&tts.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+    function speak(lines){
+      var tok=++speechTok;
+      if(tts){return tts.speak(lines.map(function(l){return {text:l[1],voice:CV[l[0]],language:'en'}})).catch(function(e){if(e&&e.code==='not_granted'){tts=null}})}
+      if(!('speechSynthesis' in window))return Promise.resolve();
+      return new Promise(function(res){try{speechSynthesis.cancel();var n=lines.length;if(!n)return res();
+        lines.forEach(function(l,k){var u=new SpeechSynthesisUtterance(l[1]);u.lang='en-GB';var w=WV[l[0]];u.pitch=w.pitch;u.rate=w.rate;if(ssv&&ssv[l[0]])u.voice=ssv[l[0]];
+          if(k===n-1){u.onend=u.onerror=function(){res()}}speechSynthesis.speak(u)});
+        setTimeout(res,30000)}catch(e){res()}}).then(function(){})}
+    var KEYS='abcd', tabsBox=g('st-tabs'), box=g('st-steps'), story=0, si=0, st=[], sraf=0, t0=0;
+    var sp=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+    STORIES.forEach(function(S,k){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=S.tab;b.addEventListener('click',function(){pick(k,true)});tabsBox.appendChild(b)});
+    function L(fn,ms){st.push(setTimeout(fn,ms))}
+    function count(el,from,to,step,done){var n=from;el.textContent=n;(function f(){if(n>to){L(function(){n--;el.textContent=n;f()},step)}else if(done)done()})()}
+    function disp(label,big,led,notes){g('st-qlabel').textContent=label;g('st-q2').textContent=big;g('st-led').setAttribute('fill',led||'#C6904F');g('st-notes').style.display=notes?'':'none'}
+    function pick(k,user){story=k;tabsBox.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-selected',j===k?'true':'false')});
+      box.innerHTML='';STORIES[k].sc.forEach(function(s,j){var b=document.createElement('button');b.type='button';b.innerHTML='<span class="bar"><i></i></span>';b.appendChild(document.createTextNode(s[0]));b.addEventListener('click',function(){go(j,!sp)});box.appendChild(b)});
+      go(0,!sp)}
+    function go(i,still){
+      st.forEach(clearTimeout);st=[];cancelAnimationFrame(sraf);si=i;stopSpeech();
+      var S=STORIES[story].sc, key=STORIES[story].k+(i+1), btns=box.querySelectorAll('button');
+      sv.setAttribute('data-s',key);g('st-cap').textContent=S[i][1];
+      btns.forEach(function(b,k){b.classList.toggle('cur',k===i);b.querySelector('i').style.width=k<i?'100%':'0'});
+      g('st-say').setAttribute('opacity','0');
+      if(key==='a1'){if(still)g('st-q').textContent='14';else count(g('st-q'),14,12,1800)}
+      if(key==='a2'){if(still)g('st-q').textContent='11';else count(g('st-q'),11,9,1700)}
+      if(key==='a4'){var conn=function(){disp('ON THE LINE','Talking','#3FBF7A',false);g('st-say').setAttribute('opacity','1')};
+        disp('ON HOLD · QUEUE','9',null,true);
+        if(still)conn();else L(function(){count(g('st-q2'),9,1,450,function(){L(conn,500)})},900)}
+      if(key==='b3'){if(still)disp('SITTER 2 OF 3','Booked','#3FBF7A',false);else{disp('CALLING SITTER 1 OF 3','Ringing',null,false);
+        L(function(){disp('SITTER 1 OF 3','No one free','#B3261E',false)},2400);
+        L(function(){disp('CALLING SITTER 2 OF 3','Ringing',null,false)},3800);
+        L(function(){disp('SITTER 2 OF 3','Booked','#3FBF7A',false)},5800)}}
+      if(key==='c3'){if(still)disp('YOUR WEEK','No clashes','#3FBF7A',false);else{disp('YOUR WEEK','2 clashes','#B3261E',false);
+        L(function(){disp('YOUR WEEK','1 clash','#C6904F',false)},2400);L(function(){disp('YOUR WEEK','No clashes','#3FBF7A',false)},4800)}}
+      if(still){if(btns[i])btns[i].querySelector('i').style.width='100%';return}
+      t0=performance.now();var bar=btns[i].querySelector('i');
+      (function tk(){var p=Math.min(1,(performance.now()-t0)/S[i][2]);bar.style.width=p*100+'%';if(p<1)sraf=requestAnimationFrame(tk)})();
+      var tDone=false,sDone=!sound,adv=function(){if(tDone&&sDone){if(i+1<S.length)go(i+1);else pick((story+1)%STORIES.length)}};
+      if(sound){var my=speechTok+1;L(function(){speak(VO[key]||[]).then(function(){if(my===speechTok){L(function(){sDone=true;adv()},500)}})},350)}
+      L(function(){tDone=true;adv()},S[i][2]);
+    }
+    function setP(p){sp=p;g('st-play').setAttribute('aria-label',p?'Pause story':'Play story');g('st-play').querySelector('use').setAttribute('href',p?'#pause':'#play')}
+    g('st-play').addEventListener('click',function(){setP(!sp);go(si,!sp)});
+    g('st-sound').addEventListener('click',function(){sound=!sound;var b=g('st-sound');b.setAttribute('aria-pressed',sound?'true':'false');
+      b.querySelector('use').setAttribute('href',sound?'#sound-on':'#sound-off');b.querySelector('span').textContent=sound?'Sound on':'Play with sound';
+      if(sound){started=true;setP(true);go(si===STORIES[story].sc.length-1?0:si)}else{stopSpeech();if(sp)go(si)}});
+    setP(sp);
+    var started=false;
+    if('IntersectionObserver' in window&&sp){sp=false;pick(0);sp=true;setP(true);
+      new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;if(story===0&&si===0)go(0)}}).observe(sv)}else pick(0);
+  }
+  document.getElementById('waitlist').addEventListener('submit',function(e){
+    e.preventDefault();var em=document.getElementById('wl-email').value.trim(),err=document.getElementById('wl-err');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Add your email address so we can tell you when the beta opens.';err.hidden=false;document.getElementById('wl-email').focus();return}
+    if(!document.getElementById('wl-consent').checked){err.textContent='Tick the box to say we may email you about the beta.';err.hidden=false;return}
+    err.hidden=true;document.getElementById('thanks').hidden=false;
+  });
+})();
+</script>
+
+</body></html>
