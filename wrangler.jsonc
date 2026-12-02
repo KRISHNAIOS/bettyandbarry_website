@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "bettyandbarry-website",
+  "name": "bettyandbarry",
   "main": "src/worker.js",
   "compatibility_date": "2026-06-03",
   "assets": {
