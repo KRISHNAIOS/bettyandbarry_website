@@ -2,7 +2,7 @@
 <title>Betty &amp; Barry · Your personal assistants</title>
 <meta name="description" content="Betty &amp; Barry are proactive personal assistants for work and family life: they organise your day, keep your schedule in shape, remind you before things slip and make the calls you dread.">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta property="og:title" content="Betty &amp; Barry · Your personal assistants"><meta property="og:description" content="They know what's next, and take care of it."><meta property="og:image" content="https://bettyandbarry.com/img/icon.jpg"><meta property="og:url" content="https://bettyandbarry.com/">
+<meta property="og:title" content="Betty &amp; Barry · Your personal assistants"><meta property="og:description" content="Life is yours to live. We'll take care of the rest."><meta property="og:image" content="https://bettyandbarry.com/img/icon.jpg"><meta property="og:url" content="https://bettyandbarry.com/">
 <meta name="theme-color" content="#650E23"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -341,6 +341,14 @@ b.yes{font-size:3cqw;padding:.8cqw 2.4cqw;border-radius:999px;margin-left:1cqw}
 .play[aria-pressed="true"]{outline:2px solid var(--gold);outline-offset:2px}
 .play svg{width:18px;height:18px}
 .note{font-size:.85rem;color:var(--muted);margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.steps>div{padding:22px;border-radius:20px;background:var(--bg);border:1px solid var(--rule);display:grid;gap:8px;align-content:start}
+.steps .n{font-family:var(--display);color:var(--gold);font-size:1.4rem;font-weight:600}
+.steps h3{font-size:1.15rem}.steps p{color:var(--muted);font-size:.97rem}
+.tagline{font-family:var(--display);font-size:1.25rem;margin-top:28px}
+.origin{max-width:68ch;display:grid;gap:16px;margin-top:20px}
+.origin p{color:var(--muted);font-size:1.05rem}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
 
 /* Features */
 .features{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:22px;overflow:hidden;margin-top:40px}
@@ -462,9 +470,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </nav>
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Your personal assistant, on your smartphone</p>
-        <h1>Betty &amp; Barry know what's next. <em>And take care of it.</em></h1>
-        <p class="sub">Betty &amp; Barry are your personal assistants for work and family life. Pick the one you like: both organise your days, keep your schedule in shape, remind you before things slip and give you smart tips. When something needs a phone call, they make that too. Ask whenever you like. Most of the time, they already know what to do.</p>
+        <p class="eyebrow">Time is the new luxury</p>
+        <h1>Life is yours to live. <em>We'll take care of the rest.</em></h1>
+        <p class="sub">Betty &amp; Barry are the personal assistant you always wished you had, on your smartphone, for work and family life. They organise your days, keep your schedule in shape, remind you before things slip and give you smart tips. When something needs a phone call, they make that too. Not just reminding you what to do, but helping you actually get it done.</p>
         <div class="ctas">
           <a class="btn btn-gold" href="#join">Join the waitlist</a>
           <a class="btn btn-ghost" href="#story">Watch the stories</a>
@@ -520,13 +528,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div>
         <p class="eyebrow">The problem</p>
         <h2 style="margin-top:12px">Running a life is a second job.</h2>
-        <p class="lede" style="margin-top:20px">School runs, appointments, renewals, bills, the call you keep meaning to make. It all lives in your head, and something always slips. Most apps can store a list, but they wait for you to remember to open them. Betty &amp; Barry don't wait.</p>
+        <p class="lede" style="margin-top:20px">School runs, appointments, renewals, bills, the call you keep meaning to make. It's not just the doing. It's the constant thinking about what needs to be done. Plenty of apps help you make lists, set reminders and organise tasks, but you're still the person responsible for making everything happen.</p>
+        <p class="lede" style="margin-top:14px">That's where Betty &amp; Barry come in. Think of them as your personal assistant, not another app to manage.</p>
       </div>
       <div class="who">
         <p class="eyebrow">Who it's for</p>
         <div><b>Busy parents</b><p>Doctor, dentist, haircuts and after-school plans for the whole family, without the hold music.</p></div>
-        <div><b>Very busy professionals</b><p>Calendar, email triage and personal errands handled between meetings.</p></div>
+        <div><b>Very busy professionals</b><p>Your career deserves your attention. So does your life outside work. You shouldn't have to choose.</p></div>
         <div><b>Small business owners</b><p>Suppliers, quotes and missed calls taken care of while you run the shop.</p></div>
+        <div><b>International citizens</b><p>A new country, unfamiliar services or a different language? Have a personal assistant by your side.</p></div>
       </div>
     </div>
   </section>
@@ -549,6 +559,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <div class="ncards"><div class="ncard"><img src="img/icon.jpg" alt=""><div><p class="nhd"><b>Organiser</b><span>7:00</span></p><p>Good morning, boss. Today: school drop-off at 8:30, Leo's dentist at 17:00, and the parcel pickup before 18:00.</p></div></div><div class="ncard"><img src="img/icon.jpg" alt=""><div><p class="nhd"><b>Helper</b><span>8:05</span></p><p>Rain from 8:30. Leave ten minutes early, and the umbrella is in the hall.</p></div></div><div class="ncard"><img src="img/icon.jpg" alt=""><div><p class="nhd"><b>Scheduler</b><span>Sunday</span></p><p>Swimming moved to Thursday, which clashes with your client call. Shall I move the call to Friday at 10:00?</p><div class=nacts><span class="nact">Move it</span><span class="nact">Not now</span></div></div></div><div class="ncard"><img src="img/icon.jpg" alt=""><div><p class="nhd"><b>Reminder</b><span>3 months ahead</span></p><p>Your passport expires in March, and renewal slots fill up fast. Shall I book an appointment?</p><div class=nacts><span class="nact">Book it</span><span class="nact">Later</span></div></div></div><div class="ncard"><img src="img/icon.jpg" alt=""><div><p class="nhd"><b>Caller</b><span>Monday</span></p><p>This energy bill is twice the usual. Want me to call the supplier and ask why?</p><div class=nacts><span class="nact">Call them</span><span class="nact">Not now</span></div></div></div><div class="ncard"><img src="img/icon.jpg" alt=""><div><p class="nhd"><b>Helper</b><span>Thursday</span></p><p>Marie's birthday is on Sunday. I'll remind you on Saturday morning to pick up a gift.</p></div></div></div>
         </div>
       </div>
+      <p class="tagline">One instruction instead of five conversations.</p>
     </div>
   </section>
 
@@ -844,7 +855,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="wrap">
       <p class="eyebrow">How it works</p>
       <h2 style="margin-top:12px">From knowing to doing.</h2>
-      <p class="lede" style="margin-top:16px">Organiser, scheduler, caller and reminder in one assistant on your smartphone.</p>
+      <p class="lede" style="margin-top:16px">Organiser, scheduler, caller and reminder in one assistant on your smartphone. As simple as asking.</p>
+      <div class="steps">
+        <div><span class="n">01</span><h3>Tell us what you need.</h3><p>Speak or type, whenever it suits you: on your way to work, during your lunch break or while waiting for the kids.</p></div>
+        <div><span class="n">02</span><h3>Get on with your life.</h3><p>Betty &amp; Barry work on your request, exploring options, coordinating the details and preparing solutions based on your preferences.</p></div>
+        <div><span class="n">03</span><h3>You have the final say.</h3><p>Review the proposals and approve what works for you. From instruction to validation: final decisions and payments always stay with you.</p></div>
+      </div>
       <div class="steps"><div class="step"><div class="iphone"><div class="screen" role="img" aria-label="Concept screen: today's plan"><div class="cs cs-today"><div class="sb dk"><span>9:41</span><span class="sbi"><i></i><i></i><i></i><b></b></span></div>
 <div class="hdr in" style="--d:0"><div class="av"><svg class="av-ic"><use href="#cap"/></svg></div><div><p class="hi">Good morning, Sophie</p><p class="hsub">Tuesday 24 Nov · 12° · rain from 8:30</p></div></div>
 <p class="sec in" style="--d:0.3">Today</p>
@@ -891,7 +907,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
   <section id="use-cases">
     <div class="wrap">
-      <p class="eyebrow">Betty &amp; Barry as your caller</p>
+      <p class="eyebrow">Life admin, without the headache</p>
       <h2 style="margin-top:12px">The calls everyone dreads. Betty &amp; Barry make them.</h2>
       <p class="lede" style="margin-top:16px">Hold music, menus of options, being passed between departments and explaining the same thing three times. Betty &amp; Barry sit through it calmly, stick to the facts you gave and come back with an answer.</p>
       <div class="uc-hero">
@@ -958,18 +974,34 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
   </section>
 
+  <section id="our-story">
+    <div class="wrap">
+      <p class="eyebrow">Our story</p>
+      <h2 style="margin-top:12px">Born from real life. Built for yours.</h2>
+      <div class="origin">
+        <p>Betty &amp; Barry started with a simple question: why do so many of us have help managing our working lives, but almost nobody to help manage our private ones?</p>
+        <p>Over the past decades we redesigned the way we work, but not the way we live. Single-breadwinner homes gave way to dual careers and a growing number of single-parent families. The job of running a household and orchestrating family life never went away. It became invisible, squeezed into evenings and weekends, at the cost of personal time and well-being.</p>
+        <p>One of our founders lived this first-hand as a working parent and HR executive. When colleagues began sharing the same experience, a pattern emerged: the mental load of everyday life was holding back careers and, for some, pushing them towards burnout. After a year of detailed time tracking and many conversations with busy professionals, Betty &amp; Barry were born.</p>
+        <p>We believe technology should do more than make us productive. It should give us the freedom to enjoy our lives. So we are building an assistant that thinks ahead, organises, plans and makes the call when one is needed, while you stay in charge of every decision.</p>
+      </div>
+      <p class="tagline">Because time for yourself shouldn't be a privilege.</p>
+    </div>
+  </section>
+
   <section class="privacy">
     <div class="wrap priv-grid">
       <div>
         <p class="eyebrow">Privacy by design</p>
         <h2 style="margin-top:12px">Your life stays on your phone.</h2>
-        <p class="lede" style="margin-top:16px">Your voice and your request are understood on your phone itself. When you approve a call, only a short task card leaves the device.</p>
+        <p class="lede" style="margin-top:16px">A great personal assistant is built on trust. That's why privacy, discretion and personal control are at the heart of Betty &amp; Barry. You choose what to share, what to delegate and which decisions need your approval.</p>
+        <p class="lede" style="margin-top:12px">Your voice and your request are understood on your phone itself. When you approve a call, only a short task card leaves the device.</p>
         <div class="priv-list">
           <div><svg><use href="#shield"/></svg><div><b>On-device first</b><p>We prefer the on-device models from Apple and Google, so personal context does not travel.</p></div></div>
           <div><svg><use href="#shield"/></svg><div><b>EU data residency, GDPR from day one</b><p>Built to keep European users' data in Europe.</p></div></div>
           <div><svg><use href="#shield"/></svg><div><b>Honest on every call</b><p>Betty &amp; Barry always say they are AI assistants calling on your behalf.</p></div></div>
           <div><svg><use href="#shield"/></svg><div><b>Minimal search</b><p>Only "dentist" and the area are sent to search. Never your name or exact location.</p></div></div>
         </div>
+        <p class="tagline">Your life. Your preferences. Your decisions.</p>
       </div>
       <div class="card-demo" aria-label="Example task card">
         <p class="label">The only thing that leaves your phone</p>
@@ -1004,7 +1036,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <section id="join">
     <div class="wrap">
       <div class="join">
-        <p class="eyebrow">Be first in line</p>
+        <p class="eyebrow">Be among the first to meet Betty &amp; Barry</p>
         <h2 style="margin-top:12px">Let Betty &amp; Barry take something off your mind.</h2>
         <p class="lede">We are opening a private beta in France and the Benelux. Leave your details to hear when it starts.</p>
         <form id="waitlist" class="wl" novalidate>
@@ -1034,7 +1066,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </main>
 
 <footer>
-  <div class="wrap"><span>Betty &amp; Barry · Your personal assistants</span><span>Prototype screens shown. Calls in the prototype are simulated.</span></div>
+  <div class="wrap"><span>Betty &amp; Barry · Consider it taken care of.</span><span>Prototype screens shown. Calls in the prototype are simulated.</span></div>
 </footer>
 
 <script>
