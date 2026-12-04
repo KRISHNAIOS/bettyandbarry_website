@@ -10,9 +10,9 @@ Static site served by Cloudflare Workers (static assets), deployed automatically
 ## Waitlist emails
 
 `src/worker.js` serves `public/` and handles `POST /api/waitlist`: it emails each sign-up via Resend.
-Set these as **secrets** on the `bettyandbarry` Worker in Cloudflare (never commit them):
+Sign-ups go to `WAITLIST_TO`, set in `wrangler.jsonc` (contact@bettyandbarry.com).
+Set one **secret** on the Worker in Cloudflare (never commit it):
 
 - `RESEND_API_KEY`: a Resend API key with sending access for bettyandbarry.com
-- `WAITLIST_TO`: the inbox that receives sign-ups (comma-separate several)
 
 Optional `WAITLIST_FROM` overrides the sender (default `waitlist@bettyandbarry.com`).
