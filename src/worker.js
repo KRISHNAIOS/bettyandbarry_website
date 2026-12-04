@@ -16,7 +16,8 @@ async function waitlist(request, env) {
   const email = clean(d.email);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ ok: false, error: "email" }, 400);
   if (d.consent !== true) return json({ ok: false, error: "consent" }, 400);
-  if (!env.RESEND_API_KEY || !env.WAITLIST_TO) return json({ ok: false, error: "not_configured" }, 503);
+  const missing = ["RESEND_API_KEY", "WAITLIST_TO"].filter((k) => !env[k]);
+  if (missing.length) return json({ ok: false, error: "not_configured", missing }, 503);
 
   const rows = [
     ["Name", clean(d.name)],
