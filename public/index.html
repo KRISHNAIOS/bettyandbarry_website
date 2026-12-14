@@ -350,13 +350,15 @@ b.yes{font-size:3cqw;padding:.8cqw 2.4cqw;border-radius:999px;margin-left:1cqw}
 .origin p{color:var(--muted);font-size:1.05rem}
 .founders{display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,56px);margin-top:48px;padding-top:40px;border-top:1px solid var(--rule)}
 .founders .eyebrow{flex-basis:100%;margin-bottom:-8px}
-.founder{margin:0;display:flex;align-items:center;gap:20px}
+.founder{margin:0;display:flex;align-items:flex-start;gap:22px;flex:1 1 420px;max-width:520px}
 .founder .ph{width:128px;height:128px;border-radius:50%;padding:4px;flex:none;
   background:conic-gradient(from 210deg,#C6904F,#D5C19B,#C6904F,#8a5f2e,#C6904F);box-shadow:0 18px 34px -18px rgba(74,6,24,.45)}
 .founder .ph img{display:block;width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);object-fit:cover}
 .founder figcaption b{display:block;font-family:var(--display);font-size:1.3rem;font-weight:600}
-.founder figcaption span{color:var(--muted);font-size:.95rem}
-@media (max-width:600px){.founder .ph{width:104px;height:104px}}
+.founder figcaption span{color:var(--gold);font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.founder figcaption p{margin-top:10px;color:var(--muted);font-size:.95rem;line-height:1.55}
+.founder figcaption p+p{margin-top:6px;font-size:.88rem}
+@media (max-width:600px){.founder{gap:16px}.founder .ph{width:84px;height:84px}.founder figcaption b{font-size:1.2rem}}
 @media (max-width:760px){.steps{grid-template-columns:1fr}}
 
 /* Features */
@@ -998,11 +1000,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <p class="eyebrow">The founders</p>
         <figure class="founder">
           <div class="ph"><img src="img/founders/julie-binon.jpg" alt="Julie Binon" width="480" height="480" loading="lazy" decoding="async"></div>
-          <figcaption><b>Julie Binon</b><span>Co-founder &amp; CEO</span></figcaption>
+          <figcaption><b>Julie Binon</b><span>Co-founder &amp; CEO</span><p>Working mother and HR executive. Saw the mental load of everyday life hold back colleagues&rsquo; careers, then tracked her own time for a year.</p><p>Master in Law &amp; Tax Law, KU Leuven. PCEC, Henley Business School, UK.</p></figcaption>
         </figure>
         <figure class="founder">
           <div class="ph"><img src="img/founders/krishna-arumugapandian.jpg" alt="Krishna Kumar Arumugapandian" width="480" height="480" loading="lazy" decoding="async"></div>
-          <figcaption><b>Krishna Kumar Arumugapandian</b><span>Co-founder &amp; CTO</span></figcaption>
+          <figcaption><b>Krishna Kumar Arumugapandian</b><span>Co-founder &amp; CTO</span><p>15+ years in software engineering. Specialist in on-device AI and voice agents that keep data on the phone. Founder of Habit AI, a privacy-first health AI product sold to employers.</p><p>MSc Cyber Security, University of London.</p></figcaption>
         </figure>
       </div>
     </div>
