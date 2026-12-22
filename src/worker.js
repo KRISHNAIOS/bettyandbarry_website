@@ -19,20 +19,33 @@ async function waitlist(request, env) {
   const missing = ["RESEND_API_KEY", "WAITLIST_TO"].filter((k) => !env[k]);
   if (missing.length) return json({ ok: false, error: "not_configured", missing }, 503);
 
-  const rows = [
+  const first = (Array.isArray(d.first) ? d.first : []).slice(0, 10).map(clean).join(", ");
+  const business = d.form === "business";
+  const kind = business ? "Business pilot" : "Waitlist";
+  const rows = business ? [
+    ["Name", clean(d.name)],
+    ["Email", email],
+    ["Business", clean(d.trade)],
+    ["People", clean(d.team)],
+    ["Country", clean(d.country)],
+    ["Language", clean(d.language)],
+    ["Would hand over first", first],
+    ["Consent to pilot emails", "Yes"],
+    ["Received", new Date().toISOString()],
+  ] : [
     ["Name", clean(d.name)],
     ["Email", email],
     ["Country", clean(d.country)],
     ["Language", clean(d.language)],
     ["Describes them", clean(d.who)],
-    ["Would hand over first", (Array.isArray(d.first) ? d.first : []).slice(0, 10).map(clean).join(", ")],
+    ["Would hand over first", first],
     ["Phone", clean(d.phone)],
     ["Assistant", clean(d.persona)],
     ["Consent to beta emails", "Yes"],
     ["Received", new Date().toISOString()],
   ];
   const text = rows.map(([k, v]) => `${k}: ${v || "-"}`).join("\n");
-  const html = `<h2>New Betty &amp; Barry waitlist sign-up</h2><table cellpadding="6">${rows
+  const html = `<h2>New Betty &amp; Barry ${business ? "business pilot" : "waitlist"} sign-up</h2><table cellpadding="6">${rows
     .map(([k, v]) => `<tr><td><b>${k}</b></td><td>${esc(v || "-")}</td></tr>`)
     .join("")}</table>`;
 
@@ -43,7 +56,7 @@ async function waitlist(request, env) {
       from: env.WAITLIST_FROM || "Betty & Barry waitlist <waitlist@bettyandbarry.com>",
       to: env.WAITLIST_TO.split(",").map((s) => s.trim()),
       reply_to: email,
-      subject: `Waitlist: ${clean(d.name) || email} (${clean(d.country) || "?"})`,
+      subject: `${kind}: ${clean(d.name) || email} (${clean(d.country) || "?"})`,
       text,
       html,
     }),
