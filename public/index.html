@@ -480,6 +480,15 @@ b.yes{font-size:3cqw;padding:.8cqw 2.4cqw;border-radius:999px;margin-left:1cqw}
 .wl .btn{justify-self:start}
 @media (max-width:600px){.wl-row{grid-template-columns:1fr}}
 .thanks{margin-top:18px;font-family:var(--display);font-style:italic;font-size:1.15rem;color:#f1e2c8;position:relative;z-index:1}
+
+/* For business owners */
+.biz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.biz-join{margin-top:32px}
+.biz-join h3{font-size:clamp(1.5rem,2.6vw,2rem)}
+.nav-links{display:flex;align-items:center;gap:22px}
+.nav-links a:not(.pill){font-size:.9rem;text-decoration:none;color:var(--ivory)}
+.nav-links a:not(.pill):hover{text-decoration:underline;text-underline-offset:4px}
+.txt-link{color:var(--accent);font-weight:600;font-size:.95rem}
 footer{padding-block:40px 56px;color:var(--muted);font-size:.88rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
@@ -491,6 +500,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .market{grid-template-columns:1fr}
   .uc-hero{grid-template-columns:1fr}
   .uc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .biz-grid{grid-template-columns:1fr}
 }
 @media (max-width: 600px){
   body{font-size:16px}
@@ -525,7 +535,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap">
     <nav class="nav">
       <div class="brand"><img src="img/icon.jpg?v=4" alt="Betty &amp; Barry app icon">Betty &amp; Barry</div>
-      <a class="pill" href="#join">Join the waitlist</a>
+      <div class="nav-links"><a href="#business">For business owners</a><a class="pill" href="#join">Join the waitlist</a></div>
     </nav>
     <div class="hero-grid">
       <div>
@@ -594,7 +604,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <p class="eyebrow">Who it's for</p>
         <div><b>Busy parents</b><p>Doctor, dentist, haircuts and after-school plans for the whole family, without the hold music.</p></div>
         <div><b>Very busy professionals</b><p>Your career deserves your attention. So does your life outside work. You shouldn't have to choose.</p></div>
-        <div><b>Small business owners</b><p>Suppliers, quotes and missed calls taken care of while you run the shop.</p></div>
+        <div><b>Small business owners</b><p>Suppliers, quotes and missed calls taken care of while you run the shop.</p><a class="txt-link" href="#business">For business owners &rarr;</a></div>
         <div><b>International citizens</b><p>A new country, unfamiliar services or a different language? Have a personal assistant by your side.</p></div>
       </div>
     </div>
@@ -1068,6 +1078,45 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="wrap"><p class="note">Concept. Your own Betty &amp; Barry email address is planned for the beta, and WhatsApp will follow. Forms, letters and PDFs come back to you to check before anything is sent.</p></div>
   </section>
 
+  <section id="business">
+    <div class="wrap">
+      <p class="eyebrow">For business owners</p>
+      <h2 style="margin-top:12px">You do the work. Betty &amp; Barry do the calling.</h2>
+      <p class="lede" style="margin-top:16px">You can't phone a supplier with your hands full or a client in the chair. Tell Betty &amp; Barry what needs doing between two jobs, say yes, and hear back when it's done.</p>
+      <div class="biz-grid">
+        <div class="uc"><span class="k">Suppliers</span><h3>Find the part, chase the order</h3><p>Call your suppliers to ask about stock, prices and late deliveries.</p><q>The second supplier has it. Ready to collect at 14:00.</q></div>
+        <div class="uc"><span class="k">Clients</span><h3>Confirm tomorrow's appointments</h3><p>Check who is coming, move who can't, and keep your calendar right.</p><q>Four confirmed. One moved to Thursday at ten.</q></div>
+        <div class="uc"><span class="k">Paperwork</span><h3>Forward it, get it back done</h3><p>Send on the form or the supplier's email, and check it before it goes.</p><q>The form is filled in. It only needs your signature.</q></div>
+      </div>
+      <div class="join biz-join">
+        <p class="eyebrow">Business pilot</p>
+        <h3 style="margin-top:12px">Help shape Betty &amp; Barry for business.</h3>
+        <p class="lede">We are looking for a few owners of small businesses to try it first, starting in Belgium. Tell us what takes up your time.</p>
+        <form id="biz-form" class="wl" novalidate>
+          <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <div class="wl-row">
+            <div class="fld"><label for="bz-name">Your name</label><input id="bz-name" type="text" autocomplete="name" placeholder="Michael Peeters"></div>
+            <div class="fld"><label for="bz-email">Email</label><input id="bz-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+          </div>
+          <div class="wl-row">
+            <div class="fld"><label for="bz-trade">What does your business do?</label><input id="bz-trade" type="text" placeholder="Plumbing, hair salon, shop"></div>
+            <div class="fld"><label for="bz-country">Country</label><select id="bz-country"><option>Belgium</option><option>France</option><option>Netherlands</option><option>Luxembourg</option><option>Somewhere else</option></select></div>
+          </div>
+          <div class="wl-row">
+            <fieldset class="fld"><legend>How many people work there?</legend><div class="chipset"><label class="chipopt"><input type="radio" name="team" value="Just me"><span>Just me</span></label><label class="chipopt"><input type="radio" name="team" value="2 to 9"><span>2 to 9</span></label><label class="chipopt"><input type="radio" name="team" value="10 or more"><span>10 or more</span></label></div></fieldset>
+            <div class="fld"><label for="bz-lang">Language you'd use</label><select id="bz-lang"><option>English</option><option>Français</option><option>Nederlands</option><option>Español</option></select></div>
+          </div>
+          <fieldset class="fld"><legend>What would you hand over first?</legend><div class="chipset"><label class="chipopt"><input type="checkbox" name="bizfirst" value="Calling suppliers"><span>Calling suppliers</span></label><label class="chipopt"><input type="checkbox" name="bizfirst" value="Confirming appointments"><span>Confirming appointments</span></label><label class="chipopt"><input type="checkbox" name="bizfirst" value="Forms and paperwork"><span>Forms and paperwork</span></label><label class="chipopt"><input type="checkbox" name="bizfirst" value="Missed calls"><span>Missed calls</span></label><label class="chipopt"><input type="checkbox" name="bizfirst" value="Unpaid invoices"><span>Unpaid invoices</span></label></div></fieldset>
+          <label class="consent" for="bz-consent"><input type="checkbox" id="bz-consent"><span>You may email me about the business pilot. I can ask you to stop at any time.</span></label>
+          <p class="wl-err" id="bz-err" role="alert" hidden></p>
+          <button class="btn btn-gold" type="submit">Ask to join the pilot</button>
+        </form>
+        <p class="thanks" id="bz-thanks" role="status" hidden>Thank you. We will email you about the business pilot.</p>
+      </div>
+      <p class="note">In development. The replies above are examples, and calls in today's prototype are simulated. Betty &amp; Barry always say they are AI assistants, and they won't make cold sales calls.</p>
+    </div>
+  </section>
+
   <section id="voices" class="flow-band">
     <div class="wrap">
       <p class="eyebrow">Two personas, one assistant</p>
@@ -1405,6 +1454,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       .then(function(r){return r.json().catch(function(){return {ok:false}})})
       .then(function(r){if(!r.ok)throw r;f.hidden=true;document.getElementById('thanks').hidden=false})
       .catch(function(){err.textContent='Sorry, that did not go through. Please try again in a moment.';err.hidden=false;btn.disabled=false;btn.textContent='Join the waitlist'});
+  });
+  document.getElementById('biz-form').addEventListener('submit',function(e){
+    e.preventDefault();var f=this,g=function(id){return document.getElementById(id)},$v=function(id){return g(id).value.trim()},em=$v('bz-email'),err=g('bz-err'),btn=f.querySelector('button[type=submit]');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Add your email address so we can reply about the pilot.';err.hidden=false;g('bz-email').focus();return}
+    if(!g('bz-consent').checked){err.textContent='Tick the box to say we may email you about the pilot.';err.hidden=false;return}
+    var team=f.querySelector('input[name=team]:checked');
+    var data={form:'business',name:$v('bz-name'),email:em,trade:$v('bz-trade'),country:$v('bz-country'),language:$v('bz-lang'),team:team?team.value:'',
+      first:[].map.call(f.querySelectorAll('input[name=bizfirst]:checked'),function(x){return x.value}),consent:true,company:f.querySelector('input[name=company]').value};
+    err.hidden=true;btn.disabled=true;btn.textContent='Sending…';
+    fetch('/api/waitlist',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().catch(function(){return {ok:false}})})
+      .then(function(r){if(!r.ok)throw r;f.hidden=true;g('bz-thanks').hidden=false})
+      .catch(function(){err.textContent='Sorry, that did not go through. Please try again in a moment.';err.hidden=false;btn.disabled=false;btn.textContent='Ask to join the pilot'});
   });
 })();
 </script>

@@ -10,6 +10,7 @@ Static site served by Cloudflare Workers (static assets), deployed automatically
 ## Waitlist emails
 
 `src/worker.js` serves `public/` and handles `POST /api/waitlist`: it emails each sign-up via Resend.
+The "For business owners" form posts to the same address with `form: "business"`, and its emails start with "Business pilot:".
 Set both on the Worker in Cloudflare (Settings > Variables and Secrets); `keep_vars` stops deploys from wiping them:
 
 - `RESEND_API_KEY` (Secret): a Resend API key with sending access for bettyandbarry.com
